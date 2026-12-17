@@ -60,4 +60,4 @@ Keys use the `pk_` prefix. iOS gives each home-screen app separate storage, so *
 
 ## Removed decks (Dec 2026)
 
-Spanish, Land Nav, Radio and BP History were taken out. The last version with them is commit `6a1161d`. Card history for them stays on the device, so restoring a deck file brings its progress back. Radio should stay out: it carried BP 10-codes.
+Spanish, Land Nav, BP History and the general radio cards (phonetic alphabet, prowords, procedure) were taken out. The last version with them is commit `6a1161d`. Card history for them stays on the device, so restoring a deck file brings its progress back. The public-source 10-codes and jargon were put back as their own deck at Ryan's request.
