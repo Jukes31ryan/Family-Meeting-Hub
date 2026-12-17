@@ -397,66 +397,6 @@ Verification method (Oct 2026): web search results quoting the primary source (o
 | `rd-e-sc-double` | NIFC, "Tune In to Radio Discipline" (wildland fire radio guidance) | https://www.nifc.gov/sites/default/files/pio/documents/TuneIntoRadioDiscipline.doc |
 | `rd-e-order` | Two-way radio training guides (common practice) | https://open-exam-prep.com/study-guides/dc-security-guard/communications-customer-service/radio-procedures-report-writing |
 
-## Search & Seizure
-
-| Card | Source | Checked against |
-|---|---|---|
-| `sz-talk` | Florida v. Bostick, 501 U.S. 429 (1991) | https://www.law.cornell.edu/supct/html/89-1717.ZO.html |
-| `sz-out` | Pennsylvania v. Mimms, 434 U.S. 106 (1977); Maryland v. Wilson, 519 U.S. 408 (1997) | https://law.justia.com/cases/federal/us/519/408/ |
-| `sz-sita-person` | Chimel v. California, 395 U.S. 752 (1969); United States v. Robinson, 414 U.S. 218 (1973) | https://supreme.justia.com/cases/federal/us/395/752/ |
-| `sz-inventory` | South Dakota v. Opperman, 428 U.S. 364 (1976); Florida v. Wells, 495 U.S. 1 (1990) | https://supreme.justia.com/cases/federal/us/428/364/ |
-| `sz-dog-exterior` | Illinois v. Caballes, 543 U.S. 405 (2005) | https://supreme.justia.com/cases/federal/us/543/405/ |
-| `sz-primary` | United States v. Martinez-Fuerte, 428 U.S. 543 (1976) | https://www.govinfo.gov/content/pkg/USREPORTS-428/pdf/USREPORTS-428-543.pdf |
-| `sz-secondary` | United States v. Martinez-Fuerte, 428 U.S. 543 (1976) | https://www.govinfo.gov/content/pkg/USREPORTS-428/pdf/USREPORTS-428-543.pdf |
-| `sz-border-routine` | United States v. Ramsey, 431 U.S. 606 (1977); United States v. Flores-Montano, 541 U.S. 149 (2004) | https://www.law.cornell.edu/supremecourt/text/541/149 |
-| `sz-vessel` | United States v. Villamonte-Marquez, 462 U.S. 579 (1983) | https://supreme.justia.com/cases/federal/us/462/579/ |
-| `sz-adjoining` | Maryland v. Buie, 494 U.S. 325 (1990) | https://www.law.cornell.edu/supremecourt/text/494/325 |
-| `sz-vin` | New York v. Class, 475 U.S. 106 (1986) | https://supreme.justia.com/cases/federal/us/475/106/ |
-| `sz-terry` | Terry v. Ohio, 392 U.S. 1 (1968); 8 C.F.R. § 287.8(b)(2) | https://www.acluohio.org/cases/terry-v-ohio-392-us-1-1968/ |
-| `sz-roving` | United States v. Brignoni-Ponce, 422 U.S. 873 (1975) | https://en.wikipedia.org/wiki/United_States_v._Brignoni-Ponce |
-| `sz-frisk` | Terry v. Ohio, 392 U.S. 1 (1968) | https://www.acluohio.org/cases/terry-v-ohio-392-us-1-1968/ |
-| `sz-car-frisk` | Michigan v. Long, 463 U.S. 1032 (1983) | https://www.govinfo.gov/content/pkg/USREPORTS-463/pdf/USREPORTS-463-1032.pdf |
-| `sz-sweep` | Maryland v. Buie, 494 U.S. 325 (1990) | https://www.law.cornell.edu/supremecourt/text/494/325 |
-| `sz-dog-wait` | Rodriguez v. United States, 575 U.S. 348 (2015) | https://law.justia.com/cases/federal/us/575/13-9972/ |
-| `sz-extended` | CRS Report R46601, Searches and Seizures at the Border; see United States v. Gaviria, 805 F.2d 1108 (2d Cir. 1986) (discussing the rule) | https://sgp.fas.org/crs/homesec/R46601.pdf |
-| `sz-luggage` | United States v. Place, 462 U.S. 696 (1983) | https://supreme.justia.com/cases/federal/us/462/696/ |
-| `sz-arrest-public` | United States v. Watson, 423 U.S. 411 (1976) | https://supreme.justia.com/cases/federal/us/423/411/ |
-| `sz-auto` | Maryland v. Dyson, 527 U.S. 465 (1999); Carroll v. United States, 267 U.S. 132 (1925) | https://supreme.justia.com/cases/federal/us/527/465/ |
-| `sz-checkpoint-trunk` | United States v. Ortiz, 422 U.S. 891 (1975) | https://www.govinfo.gov/content/pkg/USREPORTS-422/pdf/USREPORTS-422-891.pdf |
-| `sz-plain-view` | Horton v. California, 496 U.S. 128 (1990) | https://supreme.justia.com/cases/federal/us/496/128/ |
-| `sz-move-item` | Arizona v. Hicks, 480 U.S. 321 (1987) | https://supreme.justia.com/cases/federal/us/480/321/ |
-| `sz-hot-pursuit` | United States v. Santana, 427 U.S. 38 (1976); Lange v. California, 594 U.S. 295 (2021) | https://supreme.justia.com/cases/federal/us/594/20-18/ |
-| `sz-destruction` | Kentucky v. King, 563 U.S. 452 (2011) | https://supreme.justia.com/cases/federal/us/563/452/ |
-| `sz-phone` | Riley v. California, 573 U.S. 373 (2014) | https://supreme.justia.com/cases/federal/us/573/373/ |
-| `sz-home-arrest` | Payton v. New York, 445 U.S. 573 (1980); Steagald v. United States, 451 U.S. 204 (1981) | https://www.law.cornell.edu/supremecourt/text/445/573 |
-| `sz-driveway` | Collins v. Virginia, 584 U.S. 586 (2018) | https://supreme.justia.com/cases/federal/us/584/16-1027/ |
-| `sz-caretaking-home` | Caniglia v. Strom, 593 U.S. 194 (2021) | https://supreme.justia.com/cases/federal/us/593/20-157/ |
-| `sz-emergency-aid` | Case v. Montana, 607 U.S. ___ (2026); Brigham City v. Stuart, 547 U.S. 398 (2006) | https://supreme.justia.com/cases/federal/us/607/24-624/ |
-| `sz-consent` | Schneckloth v. Bustamonte, 412 U.S. 218 (1973); Florida v. Jimeno, 500 U.S. 248 (1991); Illinois v. Rodriguez, 497 U.S. 177 (1990) | https://www.govinfo.gov/content/pkg/USREPORTS-412/pdf/USREPORTS-412-218.pdf |
-| `sz-gant` | Arizona v. Gant, 556 U.S. 332 (2009) | https://supreme.justia.com/cases/federal/us/556/332/ |
-| `sz-caretaking-car` | Cady v. Dombrowski, 413 U.S. 433 (1973) | https://www.law.cornell.edu/supremecourt/text/20-157 |
-| `sz-katz` | Katz v. United States, 389 U.S. 347 (1967) | https://www.law.cornell.edu/supremecourt/text/389/347 |
-| `sz-jones` | United States v. Jones, 565 U.S. 400 (2012) | https://supreme.justia.com/cases/federal/us/565/400/ |
-| `sz-seize-thing` | United States v. Jacobsen, 466 U.S. 109 (1984) | https://supreme.justia.com/cases/federal/us/466/109/ |
-| `sz-seize-person` | United States v. Mendenhall, 446 U.S. 544 (1980); California v. Hodari D., 499 U.S. 621 (1991); Torres v. Madrid, 592 U.S. 306 (2021) | https://supreme.justia.com/cases/federal/us/499/621/ |
-| `sz-private` | United States v. Jacobsen, 466 U.S. 109 (1984) | https://supreme.justia.com/cases/federal/us/466/109/ |
-| `sz-order` | Terry v. Ohio, 392 U.S. 1 (1968); Texas v. Brown, 460 U.S. 730 (1983) (plurality) | https://supreme.justia.com/cases/federal/us/460/730/ |
-| `sz-third-party` | Georgia v. Randolph, 547 U.S. 103 (2006); United States v. Matlock, 415 U.S. 164 (1974) | https://supreme.justia.com/cases/federal/us/547/103/ |
-| `sz-dog-alert` | Florida v. Harris, 568 U.S. 237 (2013) | https://www.law.cornell.edu/supremecourt/text/11-817 |
-| `sz-old-pc` | Florida v. Harris, 568 U.S. 237 (2013); Texas v. Brown, 460 U.S. 730 (1983) (plurality) | https://supreme.justia.com/cases/federal/us/460/730/ |
-| `sz-old-belton` | Arizona v. Gant, 556 U.S. 332 (2009) | https://supreme.justia.com/cases/federal/us/556/332/ |
-| `sz-old-emergency` | Case v. Montana, 607 U.S. ___ (2026) | https://supreme.justia.com/cases/federal/us/607/24-624/ |
-| `sz-old-misdemeanor` | Lange v. California, 594 U.S. 295 (2021) | https://supreme.justia.com/cases/federal/us/594/20-18/ |
-| `sz-old-caretaking` | Caniglia v. Strom, 593 U.S. 194 (2021) | https://supreme.justia.com/cases/federal/us/593/20-157/ |
-| `sz-old-extended` | CRS Report R46601, Searches and Seizures at the Border | https://sgp.fas.org/crs/homesec/R46601.pdf |
-| `sz-call-vermont` | State v. Walker-Brazie, 2021 VT 75 | https://law.justia.com/cases/vermont/supreme-court/2021/2019-388.html |
-| `sz-call-citation` | Knowles v. Iowa, 525 U.S. 113 (1998) | https://supreme.justia.com/cases/federal/us/525/113/case.pdf |
-| `sz-call-vin` | New York v. Class, 475 U.S. 106 (1986) | https://supreme.justia.com/cases/federal/us/475/106/ |
-| `sz-call-container` | Florida v. Wells, 495 U.S. 1 (1990) | https://supreme.justia.com/cases/federal/us/495/1/ |
-| `sz-call-window` | Horton v. California, 496 U.S. 128 (1990) | https://supreme.justia.com/cases/federal/us/496/128/ |
-| `sz-call-sweep` | Maryland v. Buie, 494 U.S. 325 (1990) | https://www.law.cornell.edu/supremecourt/text/494/325 |
-| `sz-call-tv` | United States v. Ross, 456 U.S. 798 (1982) | https://www.law.cornell.edu/supct/html/98-1062.ZPC.html |
-
 ## Spanish
 
 | Card | Source | Checked against |

@@ -58,7 +58,3 @@ The build scans every card. Generic patterns (named stations/sectors, AOR, senso
 ## Progress storage
 
 Keys use the `pk_` prefix. On first load, Patrol Español v1 progress (`pe_*`) is copied over once, with card IDs mapped `p12` → `es-p12`; the `pe_*` keys are left in place. iOS gives each home-screen app separate storage, so **Backup & reset** on the home screen exports and imports progress as text, and accepts a v1 export too.
-
-## The Ladder and Look It Up
-
-`decks/ladder.js` holds one entry per police action: the standard it needs (`rung` 0 none, 1 reasonable suspicion, 2 probable cause, 3 warrant, or `"own"` for a separate test), the checklist, the limit and the case. It feeds the Ladder game, the Look It Up screen and the "What Do You Need?" cards in `decks/search.js`, so a rule is only ever edited in one place.
