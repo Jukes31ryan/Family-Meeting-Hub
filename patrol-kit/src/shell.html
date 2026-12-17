@@ -5,7 +5,7 @@
 <!-- BUILT FILE — do not edit. Source: patrol-kit/src + patrol-kit/decks; run `node tools/build.mjs`. -->
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no">
 <title>Keepers</title>
-<meta name="description" content="Keepers: little things that matter. Border Patrol study cards — Spanish, case law, statutes, use of force, tracking, processing, history and more. Spaced repetition, offline, no account.">
+<meta name="description" content="Keepers: little things that matter. Border Patrol study cards — Spanish, search and seizure, case law, statutes, use of force, tracking, processing, history and more. Spaced repetition, offline, no account.">
 <meta name="theme-color" content="#131C15">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -291,6 +291,42 @@ textarea.io{width:100%;min-height:140px;background:var(--bg);color:var(--ink);bo
 @media (prefers-reduced-motion:reduce){.si-rot{animation:none}}
 .fcard .big.long{font-size:1.08rem;font-weight:600;line-height:1.45}
 .fcard .trans.cite{font-family:var(--disp);font-size:1.35rem;letter-spacing:.04em;color:var(--deck,var(--gold));line-height:1.25}
+/* ---- The Ladder + Look It Up ---- */
+.lad-act{min-height:5.4rem;margin:4px 0 14px;text-align:center;display:flex;flex-direction:column;justify-content:center}
+.lad-act h3{font-size:1.4rem;line-height:1.25;font-weight:700;text-wrap:balance}
+.lad-act p{color:var(--muted);font-size:.95rem;margin-top:6px}
+.ladder{position:relative;padding:6px 22px;margin-bottom:16px}
+.ladder::before,.ladder::after{content:"";position:absolute;top:0;bottom:0;width:10px;border-radius:5px;background:var(--line)}
+.ladder::before{left:14px}.ladder::after{right:14px}
+.rung{position:relative;z-index:1;display:flex;flex-direction:column;justify-content:center;width:100%;min-height:62px;margin:10px 0;padding:9px 16px;text-align:center;background:var(--panel-hi);border:1px solid var(--deck);border-radius:8px;color:var(--ink)}
+.rung:active{transform:translateY(1px)}
+.rung .rn{font-family:var(--disp);font-size:1.25rem;letter-spacing:.07em}
+.rung .rt{font-size:.8rem;color:var(--muted)}
+.ladder.done .rung{opacity:.45;border-color:var(--line)}
+.ladder.done .rung.right{opacity:1;border:2px solid var(--ok);background:#2A3D26}
+.ladder.done .rung.wrong{opacity:1;border:2px solid var(--miss);background:#3B2A1E}
+.ladder.done .rung.right .rt,.ladder.done .rung.wrong .rt{color:var(--ink)}
+.lad-why{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;margin-bottom:12px}
+.verdict{font-weight:700;margin-bottom:8px}.verdict.ok{color:#A5C985}.verdict.no{color:#F0A27C}
+.needs{list-style:none;margin:0 0 10px}
+.needs li{position:relative;padding-left:24px;margin-bottom:6px;font-size:.95rem;line-height:1.4}
+.needs li::before{content:"";position:absolute;left:2px;top:.22em;width:12px;height:12px;border:2px solid var(--deck);border-radius:3px}
+.limit{font-size:.92rem;line-height:1.45;margin-bottom:8px}
+.limit b{display:block;color:var(--deck);font-size:.85rem}
+.lsrc{font-size:.78rem;color:var(--muted);line-height:1.4}
+.look{width:100%;font:inherit;font-size:1rem;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:12px 14px;margin-bottom:10px}
+.look::placeholder{color:var(--muted)}.look:focus{outline:2px solid var(--gold)}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.fchip{border:1px solid var(--line);border-radius:20px;padding:9px 13px;font-size:.88rem;color:var(--ink)}
+.fchip.on{background:var(--deck);border-color:var(--deck);color:#10160F;font-weight:700}
+.basis-list{margin-bottom:14px}
+.basis{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:0 14px;margin-bottom:8px}
+.basis summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 0;min-height:52px}
+.basis summary::-webkit-details-marker{display:none}
+.basis .ba{font-weight:600;font-size:.97rem;line-height:1.35}
+.basis .bs{flex:none;max-width:38%;text-align:right;font-size:.82rem;line-height:1.25;color:var(--deck);font-weight:600}
+.basis .bw{color:var(--muted);font-size:.9rem;margin-bottom:10px}
+.basis[open]{padding-bottom:14px}
 </style>
 </head>
 <body>

@@ -190,6 +190,11 @@ These were confirmed through secondary sources (encyclopedia, case-brief sites, 
 | `rd-e-emergency` | NIFC, "Tune In to Radio Discipline" (wildland fire radio guidance) | www.nifc.gov |
 | `rd-e-sc-double` | NIFC, "Tune In to Radio Discipline" (wildland fire radio guidance) | www.nifc.gov |
 | `rd-e-order` | Two-way radio training guides (common practice) | open-exam-prep.com |
+| `sz-terry` | Terry v. Ohio, 392 U.S. 1 (1968); 8 C.F.R. § 287.8(b)(2) | www.acluohio.org |
+| `sz-roving` | United States v. Brignoni-Ponce, 422 U.S. 873 (1975) | en.wikipedia.org |
+| `sz-frisk` | Terry v. Ohio, 392 U.S. 1 (1968) | www.acluohio.org |
+| `sz-extended` | CRS Report R46601, Searches and Seizures at the Border; see United States v. Gaviria, 805 F.2d 1108 (2d Cir. 1986) (discussing the rule) | sgp.fas.org |
+| `sz-old-extended` | CRS Report R46601, Searches and Seizures at the Border | sgp.fas.org |
 | `es-w9` | CDC, Preventing Hypothermia (first aid) | www.cdc.gov |
 | `es-w13` | CDC, Preventing Hypothermia (warning signs) | www.cdc.gov |
 | `es-w14` | CDC, Preventing Frostbite (first aid) | www.cdc.gov |

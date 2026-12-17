@@ -16,6 +16,8 @@ const data = [
   `const GRAMMAR=${json(ex["spanish-grammar"]?.default || [])};`,
   `const VERBS=${json(ex["spanish-verbs"]?.default || [])};`,
   `const PERSONS=${json(ex["spanish-verbs"]?.PERSONS || [])};`,
+  `const LADDER=${json(ex["ladder"]?.default || [])};`,
+  `const RUNGS=${json(ex["ladder"]?.RUNGS || [])};`,
   `const FIELD=${json(ex["field"]?.default || [])};`,
 ].join("\n");
 

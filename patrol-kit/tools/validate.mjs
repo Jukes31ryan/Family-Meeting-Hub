@@ -112,6 +112,20 @@ export function validate({ decks, extra }) {
     if (touched.size < 3) warnings.push(`${at}: only touches ${touched.size} deck(s) — field problems should cross decks`);
   }
 
+  // ladder: every action needs a rung, a checklist, a limit and a checked source; its card must exist
+  const ladder = extra["ladder"]?.default || [], lids = new Set();
+  for (const e of ladder) {
+    const at = `ladder.js ${e.id || "(no id)"}`;
+    if (!isStr(e.id) || lids.has(e.id)) errors.push(`${at}: missing or duplicate id`); lids.add(e.id);
+    if (![0, 1, 2, 3, "own"].includes(e.rung)) errors.push(`${at}: rung must be 0-3 or "own"`);
+    if (e.rung === "own" && !isStr(e.std)) errors.push(`${at}: "own" needs std`);
+    for (const k of ["act", "when", "limit", "source", "verified"]) if (!isStr(e[k])) errors.push(`${at}: needs ${k}`);
+    if (!Array.isArray(e.need) || !e.need.length) errors.push(`${at}: needs need[]`);
+    if (!allCards.has("sz-" + e.id)) errors.push(`${at}: no card sz-${e.id}`);
+    scan(at, JSON.stringify(e));
+  }
+  for (const k of [0, 1, 2, 3]) if (ladder.length && ladder.filter(e => e.rung === k).length < 2) errors.push(`ladder.js: rung ${k} needs 2+ actions`);
+
   // sub-mode data
   const g = extra["spanish-grammar"]?.default;
   if (g) g.forEach(L => L.quiz.forEach((q, i) => {

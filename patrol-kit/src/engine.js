@@ -94,7 +94,7 @@ let view={name:"home"};
 function go(v){view=v;render();window.scrollTo(0,0)}
 function render(){
   const r={home:renderHome,deck:renderDeck,drill:renderDrill,browse:renderBrowseCats,browselist:renderBrowseList,
-    grammar:renderGrammarList,lesson:renderLesson,verbs:renderVerbSetup,verbdrill:renderVerbDrill,settings:renderSettings,field:renderFieldList,spin:renderSpin}[view.name]||renderHome;
+    grammar:renderGrammarList,lesson:renderLesson,verbs:renderVerbSetup,verbdrill:renderVerbDrill,settings:renderSettings,field:renderFieldList,spin:renderSpin,ladder:renderLadder,lookup:renderLookup}[view.name]||renderHome;
   r();
 }
 function topbar(title,backTo){
@@ -121,7 +121,8 @@ function renderHome(){
         <button class="toggle" role="switch" aria-checked="${on}" aria-label="Include ${esc(d.meta.name)} in Shuffle All" onclick="toggleDeck(${A(id)})"><span class="sw"></span></button>
       </div>`}).join("")}
   </div>
-  ${FIELD.length?`<div class="sectionlabel">Test yourself</div><div class="shuffle"><button class="btn ghost" onclick="go({name:'field'})">Field Scenarios<span class="sub">${Object.keys(LS.get("field",{})).length} / ${FIELD.length} run · one situation, questions from every deck</span></button></div>`:""}
+  ${FIELD.length?`<div class="sectionlabel">Test yourself</div>
+  ${LADDER.length?`<div class="modes"><button class="mode" style="${deckVar("search")}" onclick="startLadder()"><span class="t">The Ladder</span><span class="d">How much suspicion do you need? 10 quick calls.</span></button><button class="mode" style="${deckVar("search")}" onclick="go({name:'lookup'})"><span class="t">Look It Up</span><span class="d">Any search or stop: standard, checklist, limit.</span></button></div>`:""}<div class="shuffle"><button class="btn ghost" onclick="go({name:'field'})">Field Scenarios<span class="sub">${Object.keys(LS.get("field",{})).length} / ${FIELD.length} run · one situation, questions from every deck</span></button></div>`:""}
   <div class="stats">
     <div class="stat"><div class="n">${seen}</div><div class="l">cards seen</div></div>
     <div class="stat"><div class="n">${mastered}</div><div class="l">mastered</div></div>
@@ -146,7 +147,10 @@ function renderDeck(){
   const d=DECK[view.id];if(!d)return go({name:"home"});
   const id=d.meta.id;const all=deckCards(id);const sub=d.meta.subModes||["browse"];
   const lp=LS.get("lessons",{});
+  const lb=LS.get("ladder",null);
   const tiles={
+    ladder:`<button class="mode" onclick="startLadder()"><span class="t">The Ladder</span><span class="d">10 actions. Tap how much you need for each one.</span><span class="tag">${lb?`BEST ${lb.best}/10`:"START HERE"}</span></button>`,
+    lookup:`<button class="mode" onclick="go({name:'lookup'})"><span class="t">Look It Up</span><span class="d">Find an action. See the standard, the checklist and the limit.</span><span class="tag">${LADDER.length} ACTIONS</span></button>`,
     browse:`<button class="mode" onclick="go(${A({name:"browse",deck:id})})"><span class="t">${id==="spanish"?"Field Phrases":"Browse"}</span><span class="d">${id==="spanish"?"Commands, questioning, medical, processing — by situation.":"Every card by category, with sources."}</span><span class="tag">${[...new Set(all.map(c=>c.cat))].length} CATEGORIES</span></button>`,
     grammar:`<button class="mode" onclick="go({name:'grammar'})"><span class="t">Grammar Bites</span><span class="d">The 1943 manual's 28 lessons, condensed to 15 + quizzes.</span><span class="tag">${GRAMMAR.filter(g=>lp[g.id]).length}/${GRAMMAR.length} DONE</span></button>`,
     verbs:`<button class="mode" onclick="go({name:'verbs'})"><span class="t">Verb Trainer</span><span class="d">Present, preterite & command drills on the ${VERBS.length} verbs that matter.</span><span class="tag">${VERBS.length} VERBS</span></button>`
@@ -383,6 +387,71 @@ function renderFieldDone(){
     <button class="btn" onclick="startField(${A(f.id)})">Run it again</button>
   </div>`;
   SESSION=null;
+}
+
+/* ---------------- THE LADDER + LOOK IT UP (data file: decks/ladder.js) ---------------- */
+/* Game: see an action, tap the rung. Every answer also grades the matching "sz-" card in Search & Seizure. */
+let LAD=null;
+const LADDER_ROUNDS=10;
+function startLadder(){
+  const s=srs(),pool=LADDER.filter(e=>e.rung!=="own");
+  // two or more from every rung, then fill; missed and unseen cards come first
+  const rank=e=>{const r=s["sz-"+e.id];return isMissed(r)?0:!r?1:2+r.box};
+  const by=[0,1,2,3].map(k=>shuffle(pool.filter(e=>e.rung===k)).sort((a,b)=>rank(a)-rank(b)));
+  const pick=by.flatMap(a=>a.splice(0,2));
+  const rest=shuffle(by.flat()).sort((a,b)=>rank(a)-rank(b));
+  LAD={list:shuffle(pick.concat(rest.slice(0,LADDER_ROUNDS-pick.length))),i:0,ans:null,results:[]};
+  go({name:"ladder"});
+}
+function needList(e){return `<ul class="needs">${e.need.map(n=>`<li>${esc(n)}</li>`).join("")}</ul>`}
+function basisBody(e){
+  return `${needList(e)}<p class="limit"><b>The limit</b>${esc(e.limit)}</p>${e.flag?`<span class="flagchip"><b>⚠ NOTE</b>${esc(e.flag)}</span>`:""}<p class="lsrc">${esc(e.source)}</p>`;
+}
+function renderLadder(){
+  if(!LAD)return startLadder();
+  if(LAD.i>=LAD.list.length)return renderLadderDone();
+  const e=LAD.list[LAD.i],done=LAD.ans!==null,ok=LAD.ans===e.rung;
+  const dots=LAD.list.map((_,i)=>`<div class="pdot ${i<LAD.results.length?(LAD.results[i]?"done":"miss"):""} ${i===LAD.i?"cur":""}"></div>`).join("");
+  app.innerHTML=topbar("THE LADDER",{name:"deck",id:"search"})+`<div class="progress">${dots}</div>
+  <div style="${deckVar("search")}">
+    <div class="lad-act"><h3>${esc(e.act)}</h3><p>${esc(e.when)}</p></div>
+    <div class="ladder ${done?"done":""}" role="group" aria-label="How much do you need?">
+      ${[3,2,1,0].map(k=>{let c="rung";if(done){if(k===e.rung)c+=" right";else if(k===LAD.ans)c+=" wrong"}
+        return `<button class="${c}" ${done?"disabled":""} onclick="answerLadder(${k})"><span class="rn">${RUNGS[k].name}</span><span class="rt">${done&&k===e.rung?"This one":done&&k===LAD.ans?"Your pick":esc(RUNGS[k].tip)}</span></button>`}).join("")}
+    </div>
+    ${done?`<div class="lad-why" id="ladWhy"><div class="verdict ${ok?"ok":"no"}">${ok?"Right.":LAD.ans<e.rung?"Not enough. You'd be acting without the basis you need.":"More than you need."}</div>${basisBody(e)}</div>
+    <button class="btn" onclick="nextLadder()">${LAD.i+1<LAD.list.length?"Next":"See score"}</button>`:""}
+  </div>`;
+}
+function answerLadder(k){const e=LAD.list[LAD.i];if(LAD.ans!==null)return;LAD.ans=k;const ok=k===e.rung;LAD.results.push(ok);gradeItem("sz-"+e.id,ok);render();
+  setTimeout(()=>{const w=document.getElementById("ladWhy");if(w)w.scrollIntoView({behavior:"smooth",block:"center"})},60)}
+function nextLadder(){LAD.i++;LAD.ans=null;render();window.scrollTo(0,0)}
+function renderLadderDone(){
+  const got=LAD.results.filter(Boolean).length,n=LAD.list.length,prev=LS.get("ladder",null);
+  if(!LAD.saved){LAD.saved=true;LAD.newBest=!prev||got>prev.best;LS.set("ladder",{best:Math.max(got,prev?prev.best:0),last:got,on:todayStr()})}
+  const miss=LAD.list.filter((_,i)=>!LAD.results[i]);
+  app.innerHTML=topbar("THE LADDER",{name:"deck",id:"search"})+`
+  <div class="panel" style="text-align:center"><div class="scoreline">${got} / ${n}</div><p>${LAD.newBest&&got?"New best. ":""}${miss.length?"The ones you missed come up first next time.":"Clean run."}</p></div>
+  ${miss.length?`<div class="basis-list" style="${deckVar("search")}">${miss.map(basisRow).join("")}</div>`:""}
+  <div class="btnrow"><button class="btn ghost" onclick="go(${A({name:"deck",id:"search"})})">Deck</button><button class="btn" onclick="startLadder()">Go again</button></div>`;
+}
+const stdOf=e=>e.rung==="own"?e.std:RUNGS[e.rung].name;
+function basisRow(e){return `<details class="basis"><summary><span class="ba">${esc(e.act)}</span><span class="bs r${e.rung}">${esc(stdOf(e))}</span></summary><p class="bw">${esc(e.when)}</p>${basisBody(e)}</details>`}
+let LOOK={q:"",r:null};
+function lookupHTML(){
+  const words=LOOK.q.toLowerCase().split(/\s+/).filter(Boolean);
+  const hay=e=>[e.act,e.when,stdOf(e),e.need.join(" "),e.limit,e.source,e.tags||""].join(" ").toLowerCase();
+  const list=LADDER.filter(e=>(LOOK.r===null||e.rung===LOOK.r)&&words.every(w=>hay(e).includes(w)));
+  return list.length?list.map(basisRow).join(""):`<p class="smallprint">No match. Try one word, like "car", "house" or "dog".</p>`;
+}
+function renderLookup(){
+  const chips=[[null,"All"],[0,"None"],[1,"RS"],[2,"PC"],[3,"Warrant"],["own","Own test"]];
+  app.innerHTML=topbar("LOOK IT UP",{name:"deck",id:"search"})+`<div style="${deckVar("search")}">
+  <input class="look" id="look" type="search" placeholder="Search: car, house, dog, phone…" aria-label="Search actions" value="${esc(LOOK.q)}" autocomplete="off">
+  <div class="filters">${chips.map(([v,t])=>`<button class="fchip ${LOOK.r===v?"on":""}" aria-pressed="${LOOK.r===v}" onclick="LOOK.r=${v==="own"?"'own'":v};renderLookup()">${t}</button>`).join("")}</div>
+  <div class="basis-list" id="lookList">${lookupHTML()}</div>
+  <p class="smallprint">For study, not legal advice. Current agency policy and your counsel come first.</p></div>`;
+  document.getElementById("look").addEventListener("input",e=>{LOOK.q=e.target.value;document.getElementById("lookList").innerHTML=lookupHTML()});
 }
 
 /* ---------------- BROWSE (any deck, by category) ---------------- */
@@ -746,13 +815,16 @@ function importProgress(){
 }
 function resetAll(){
   if(!confirm("Erase card history and lesson progress?"))return;
-  ["srs","lessons","vopt","active","field","lastFirst","session","spins","spinlock","spinsound"].forEach(k=>localStorage.removeItem("pk_"+k));
+  ["srs","lessons","vopt","active","field","lastFirst","session","ladder","spins","spinlock","spinsound"].forEach(k=>localStorage.removeItem("pk_"+k));
   VOPT={tenses:["pres","pret","cmd"]};
   go({name:"home"});toast("Progress reset");
 }
 
 /* ---------------- BOOT ---------------- */
 migrateV1(false);
+/* a saved on/off list predates new decks: switch each new deck on once, then respect the toggle */
+(()=>{const all=DECKS.map(d=>d.meta.id),known=LS.get("known",all.filter(x=>x!=="search")),act=LS.get("active",null);
+  const fresh=all.filter(x=>!known.includes(x));if(act&&fresh.length)LS.set("active",act.concat(fresh));LS.set("known",all)})();
 VOPT=LS.get("vopt",{tenses:["pres","pret","cmd"]});
 render();
 if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").catch(()=>{});
