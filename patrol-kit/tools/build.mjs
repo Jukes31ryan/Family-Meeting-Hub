@@ -13,9 +13,6 @@ const ex = all.extra;
 const json = v => JSON.stringify(v).replace(/</g, "\\u003c"); // no "</script>" breakouts
 const data = [
   `const DECKS=${json(decks)};`,
-  `const GRAMMAR=${json(ex["spanish-grammar"]?.default || [])};`,
-  `const VERBS=${json(ex["spanish-verbs"]?.default || [])};`,
-  `const PERSONS=${json(ex["spanish-verbs"]?.PERSONS || [])};`,
   `const FIELD=${json(ex["field"]?.default || [])};`,
 ].join("\n");
 
@@ -37,7 +34,7 @@ for (const d of all.decks) {
 fs.writeFileSync(path.join(ROOT, "VERIFICATION.md"), ver.join("\n"));
 
 // UNVERIFIED.md: cards whose only check was a secondary source (encyclopedia, brief sites, blogs).
-const PRIMARY = /(govinfo\.gov|law\.cornell\.edu|justia\.com|supremecourt\.gov|cbp\.gov|dhs\.gov|law\.resource\.org|chanrobles\.com|uscourts\.gov|faa\.gov|oqlf\.gouv\.qc\.ca|saaq\.gouv\.qc\.ca|fema\.gov|marines\.mil|larousse\.fr|ulaval\.ca|thecanadianencyclopedia\.ca|skybrary\.aero)/;
+const PRIMARY = /(govinfo\.gov|ecfr\.gov|travel\.state\.gov|judiciary\.senate\.gov|cuellar\.house\.gov|law\.cornell\.edu|justia\.com|supremecourt\.gov|cbp\.gov|dhs\.gov|law\.resource\.org|chanrobles\.com|uscourts\.gov|faa\.gov|oqlf\.gouv\.qc\.ca|saaq\.gouv\.qc\.ca|fema\.gov|marines\.mil|larousse\.fr|ulaval\.ca|thecanadianencyclopedia\.ca|skybrary\.aero)/;
 const sec = ["| Card | Source | Checked via |", "|---|---|---|"];
 for (const d of all.decks) for (const c of d.cards) if (c.verified && !PRIMARY.test(c.verified))
   sec.push(`| \`${c.id}\` | ${c.source.replace(/\|/g, "\\|")} | ${new URL(c.verified).hostname} |`);

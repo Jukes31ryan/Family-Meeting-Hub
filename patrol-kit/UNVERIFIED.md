@@ -16,17 +16,9 @@ Updated each batch. Nothing in this file is on a card unless listed under "Carde
 | Kansas v. Glover U.S. Reports page | Carded as 589 U.S. ___, 140 S. Ct. 1183. |
 | United States v. Alisigwe reporter cite | Too new; carded by docket no. 24-960 and date. |
 | Noem v. Vasquez Perdomo (2025) | Emergency-docket stay, not a merits decision. Not carded. |
-| Miranda warnings in Spanish / French | Needs an authoritative published translation (agency form text). Not carded. |
 | Vehicle inventory searches (Colorado v. Bertine, etc.) | Not researched. Removed from the Gant card. |
 | Payton v. New York (home entry) | Not researched. Not carded. |
 | Jimeno: locked containers inside a consented vehicle | The card says forcing a locked case is "likely" beyond general consent. The Court's language on this wasn't in the search excerpt. Re-check. |
-| Deliberate offset figure | One source says 17.8 m per degree per km. The card uses the geometric value (tan 1° × 1,000 m ≈ 17.5 m). |
-| Québec: « fin de semaine » vs « week-end », « courriel » | OQLF entries didn't surface in search. Not carded. |
-| Québec slang « le dep », « c'est correct », « icitte », « jaser », « niaiser » | No OQLF or dictionary entry found (icitte: English Wiktionary only). Not carded. « pantoute » is now carded with a source. |
-| Québec « bas » for socks | No OQLF entry; one source suggests stockings. Cards use « chaussettes ». |
-| Mexican « calcetas » for socks | Forum posts only. Cards use « calcetines ». |
-| Land nav: pace definition (which foot is counted), terrain association method | Not confirmed in TC 3-25.26 excerpts. Not carded. |
-| Radio: READ BACK proword | Only an uncited Wikipedia line. Not carded. |
 | Taser / OC limits (water, height, restrained or vulnerable people); passive vs active resistance definitions; CBP one-hour deadly-force reporting | CBP policy text not confirmed. Not carded. |
 | 8 C.F.R. 287.8(a) warning before deadly force | Not in the regulation (that language is DOJ/Treasury policy). Not carded. |
 | City of Tahlequah v. Bond; Rivas-Villegas v. Cortesluna | Not verified this batch. Not carded. |
@@ -35,7 +27,7 @@ Updated each batch. Nothing in this file is on a card unless listed under "Carde
 
 ## Carded, re-check against primary text
 
-French « chu » is carded with a secondary-source flag (Wiktionnaire only). *United States v. FNU LNU* (2d Cir. 2011) and *Zorn v. Linton* (2026) were confirmed through secondary coverage; read the opinions.
+*United States v. FNU LNU* (2d Cir. 2011) and *Zorn v. Linton* (2026) were confirmed through secondary coverage; read the opinions.
 
 These were confirmed through secondary sources (encyclopedia, case-brief sites, law-firm blogs) that agree with each other. Re-check against the opinion or Code text when direct access is available.
 
@@ -67,92 +59,13 @@ These were confirmed through secondary sources (encyclopedia, case-brief sites, 
 | `uf-mendez` | County of Los Angeles v. Mendez, 581 U.S. 420 (2017) | en.wikipedia.org |
 | `uf-tracy` | Tracy v. Freshwater, 623 F.3d 90 (2d Cir. 2010) | caselaw.findlaw.com |
 | `uf-cbp-escape` | CBP Use of Force Policy, HB 4500-002A (Jan. 2021); DHS Policy Statement 044-05 | www.justsecurity.org |
-| `hi-1915` | Wikipedia, "United States Border Patrol" (secondary) | en.wikipedia.org |
-| `hi-first-force` | National Border Patrol Museum, "History" (borderpatrolmuseum.com) | borderpatrolmuseum.com |
-| `hi-pay` | National Border Patrol Museum, "History" (borderpatrolmuseum.com) | borderpatrolmuseum.com |
-| `hi-equip` | National Border Patrol Museum, "History" (borderpatrolmuseum.com) | borderpatrolmuseum.com |
-| `hi-recruits` | National Border Patrol Museum, "History" (borderpatrolmuseum.com) | borderpatrolmuseum.com |
-| `hi-uniform` | National Border Patrol Museum, "History" (borderpatrolmuseum.com); HonorFirst.com (retired-agent history site; secondary), "How has the USBP uniform evolved?" | www.honorfirst.com |
-| `hi-1940-doj` | National Border Patrol Museum, "History" (borderpatrolmuseum.com); SAGE Encyclopedia of Economics and Society, "Border Patrol" | borderpatrolmuseum.com |
-| `hi-wwii` | National Border Patrol Museum, "History" (borderpatrolmuseum.com) | borderpatrolmuseum.com |
-| `hi-1946` | Washington University Law Review article on Border Patrol search authority (secondary); 8 U.S.C. § 1357(a)(3) | journals.library.wustl.edu |
-| `hi-1970-title` | HonorFirst.com (retired-agent history site; secondary), "This Week in USBP History" | honorfirst.com |
-| `hi-cpa` | HonorFirst.com (retired-agent history site; secondary), "This Week in USBP History" | www.honorfirst.com |
-| `hi-hold-line` | DOJ Office of Inspector General, Special Report on Operation Gatekeeper (1998) | oig.justice.gov |
-| `hi-centennial` | U.S. Sen. Susan Collins press release (May 28, 2024) | www.collins.senate.gov |
-| `hi-order-early` | CBP, history pages and timeline (cbp.gov); National Border Patrol Museum, "History" (borderpatrolmuseum.com) | borderpatrolmuseum.com |
-| `hi-autogiro` | National Border Patrol Museum, "History" (borderpatrolmuseum.com) | borderpatrolmuseum.com |
-| `hi-bortac` | Wikipedia, "BORTAC" (secondary); Grey Dynamics (secondary) | en.wikipedia.org |
-| `hi-borstar` | Archived Border Patrol BORSTAR history (govdocs); DHS, "CBP Search and Rescue Efforts for FY 2015" | corpora.tika.apache.org |
-| `hi-sog` | Wikipedia, "BORTAC" and "Border Patrol Search, Trauma, and Rescue" (secondary) | en.wikipedia.org |
-| `hi-units-mc` | Wikipedia, "BORTAC" (secondary); CBP, history pages and timeline (cbp.gov) | en.wikipedia.org |
-| `hi-nb-districts` | HonorFirst.com (retired-agent history site; secondary), "Which was the first sector?" | www.honorfirst.com |
-| `hi-nb-patriot` | Britannica, "USA PATRIOT Act"; Sen. Patrick Leahy floor statement (2001) | avalon.law.yale.edu |
-| `hi-nb-sectors` | CBP, USBP sector profile FY2018 | www.cbp.gov |
-| `hi-honor-first` | HonorFirst.com (retired-agent history site; secondary), "When and where did Honor First originate?" | www.honorfirst.com |
-| `hi-honor-meaning` | HonorFirst.com (retired-agent history site; secondary), "Honor First and esprit de corps" | honorfirst.com |
-| `hi-motto-mc` | HonorFirst.com (retired-agent history site; secondary) | www.honorfirst.com |
-| `hi-badge-finish` | CBP, Border Patrol General Order 42, First Amendment, Sixth Supplement (Apr. 4, 1928) | www.cbp.gov |
-| `hi-badge-cloth` | HonorFirst.com (retired-agent history site; secondary), "How has the USBP uniform evolved?" | www.honorfirst.com |
-| `hi-museum` | National Border Patrol Museum, "About Us" | borderpatrolmuseum.com |
-| `hi-memorial` | Homeland Security Today, "U.S. Border Patrol Honors Fallen Heroes"; CBP media release | www.hstoday.us |
-| `ln-azimuth` | TC 3-25.26, Map Reading and Land Navigation (U.S. Army) | en.wikipedia.org |
-| `ln-norths` | TC 3-25.26, Map Reading and Land Navigation (U.S. Army) | maptools.com |
-| `ln-norths-mc` | TC 3-25.26, Map Reading and Land Navigation (U.S. Army) | maptools.com |
-| `ln-orient` | TC 3-25.26, Map Reading and Land Navigation (U.S. Army) | sofrep.com |
-| `ln-terrain-assoc` | TC 3-25.26, ch. 11 (terrain association navigation) | armyrotc.mst.edu |
-| `ln-dead-reckoning` | TC 3-25.26, ch. 11 (dead reckoning navigation) | armyrotc.mst.edu |
-| `ln-handrail` | Orienteering technique (common land-navigation usage; not TC 3-25.26 wording) | brainscape.com |
-| `ln-catching` | Orienteering technique (common land-navigation usage; not TC 3-25.26 wording) | www.theoutbound.com |
-| `ln-collecting` | Orienteering technique (common land-navigation usage; not TC 3-25.26 wording) | www.theoutbound.com |
-| `ln-attack` | Orienteering technique (common land-navigation usage; not TC 3-25.26 wording) | oq.orienteering.asn.au |
-| `ln-detour` | USMC detour method; TC 3-25.26 (bypassing obstacles) | snipercentral.com |
-| `ln-stop` | STOP mnemonic (common wilderness-navigation practice) | www.people.vcu.edu |
-| `ln-sc-handrail` | Orienteering technique (common land-navigation usage; not TC 3-25.26 wording) | brainscape.com |
-| `ln-sc-catching` | Orienteering technique (common land-navigation usage; not TC 3-25.26 wording) | www.theoutbound.com |
-| `ln-sc-attack` | Orienteering technique (common land-navigation usage; not TC 3-25.26 wording) | oq.orienteering.asn.au |
-| `ln-sc-fog` | TC 3-25.26, ch. 11 (dead reckoning navigation) | armyrotc.mst.edu |
-| `ln-backaz` | TC 3-25.26, Map Reading and Land Navigation (U.S. Army) | en.wikipedia.org |
-| `ln-backaz-calc` | TC 3-25.26, Map Reading and Land Navigation (U.S. Army) | en.wikipedia.org |
-| `ln-declination` | TC 3-25.26, Map Reading and Land Navigation (U.S. Army) | maptools.com |
-| `ln-pace-count` | TC 3-25.26, Map Reading and Land Navigation (U.S. Army) | en.wikipedia.org |
-| `ln-pace-factors` | TC 3-25.26, Map Reading and Land Navigation (U.S. Army) | en.wikipedia.org |
-| `ln-pace-snow` | TC 3-25.26, Map Reading and Land Navigation (U.S. Army) | en.wikipedia.org |
-| `ln-t-hill` | TC 3-25.26, Map Reading and Land Navigation (U.S. Army) | www.land-navigation.com |
-| `ln-t-saddle` | TC 3-25.26, Map Reading and Land Navigation (U.S. Army) | www.land-navigation.com |
-| `ln-t-valley` | TC 3-25.26, Map Reading and Land Navigation (U.S. Army) | www.land-navigation.com |
-| `ln-t-ridge` | TC 3-25.26, Map Reading and Land Navigation (U.S. Army) | www.land-navigation.com |
-| `ln-t-depression` | TC 3-25.26, Map Reading and Land Navigation (U.S. Army) | www.land-navigation.com |
-| `ln-t-draw` | TC 3-25.26, Map Reading and Land Navigation (U.S. Army) | www.land-navigation.com |
-| `ln-t-spur` | TC 3-25.26, Map Reading and Land Navigation (U.S. Army) | www.land-navigation.com |
-| `ln-t-cliff` | TC 3-25.26, Map Reading and Land Navigation (U.S. Army) | www.land-navigation.com |
-| `ln-slope-mc` | TC 3-25.26, Map Reading and Land Navigation (U.S. Army) | alanwood.co.uk |
-| `ln-m-margin` | TC 3-25.26, ch. 3 (marginal information and symbols) | www.uakron.edu |
-| `ln-m-legend` | TC 3-25.26, ch. 3 (marginal information and symbols) | www.uakron.edu |
-| `ln-m-colors` | TC 3-25.26, Map Reading and Land Navigation (U.S. Army) | www.uakron.edu |
-| `ln-m-contour` | TC 3-25.26, Map Reading and Land Navigation (U.S. Army) | alanwood.co.uk |
-| `ln-m-interval` | TC 3-25.26, ch. 3 (marginal information and symbols) | www.scribd.com |
-| `ln-p-pace` | Orienteering technique (common land-navigation usage; not TC 3-25.26 wording) | www.baoc.org |
-| `ln-p-course` | Orienteering technique (common land-navigation usage; not TC 3-25.26 wording) | sofrep.com |
-| `ln-p-beads` | Pace count beads (common military land-navigation practice) | en.wikipedia.org |
-| `ln-p-eye` | Unit-of-measure range estimation (military training) | digital.jmpublishing.ie |
-| `ln-p-eye-mc` | Unit-of-measure range estimation (military training) | digital.jmpublishing.ie |
-| `ln-c-parts` | TC 3-25.26, Map Reading and Land Navigation (U.S. Army) | www.scribd.com |
-| `ln-c-level` | TC 3-25.26, Map Reading and Land Navigation (U.S. Army) | fieldandstream.com |
-| `ln-c-steer` | Orienteering technique (common land-navigation usage; not TC 3-25.26 wording) | strands.cacadets.org |
-| `ln-c-metal` | TC 3-25.26, Map Reading and Land Navigation (U.S. Army) | strands.cacadets.org |
 | `pr-er-i860` | 8 C.F.R. § 235.3(b)(2)(i) | ecfr.io |
 | `pr-er-i867` | 8 C.F.R. § 235.3(b)(2)(i) | ecfr.io |
 | `pr-er-sequence` | 8 C.F.R. § 235.3(b)(2)(i) | ecfr.io |
 | `pr-er-supervisor` | 8 C.F.R. § 235.3(b)(7) | ecfr.io |
-| `pr-er-status-claim` | 8 C.F.R. §§ 235.3(b)(5), 235.6(a) | www.ecfr.gov |
 | `pr-ri-statute` | 8 U.S.C. § 1231(a)(5) | www.justice.gov |
 | `pr-nta-2873c` | 8 C.F.R. § 287.3(c) | syfert.com |
 | `pr-nta-i286` | 8 C.F.R. § 236.1; ILRC bond-hearing practice advisory (2018) | store.ilrc.org |
-| `pr-nta-i863` | 8 C.F.R. § 235.6(a) | www.ecfr.gov |
-| `pr-vr-24025` | 8 C.F.R. § 240.25 | www.ecfr.gov |
-| `pr-vr-i210` | 8 C.F.R. § 240.25 | www.ecfr.gov |
-| `pr-vr-120` | 8 C.F.R. § 240.25 | www.ecfr.gov |
 | `pr-ar-who` | 8 U.S.C. § 1228(b) | m.openjurist.org |
 | `pr-ar-i851a` | 8 C.F.R. § 238.1(a), (d) | www.justice.gov |
 | `pr-ar-14day` | 8 U.S.C. § 1228(b)(3) | www.justice.gov |
@@ -161,38 +74,6 @@ These were confirmed through secondary sources (encyclopedia, case-brief sites, 
 | `pr-cf-i294` | USCIS FOIA release (Form I-294); INA § 212(a)(9) | uscis.gov |
 | `pr-cf-bars` | INA § 212(a)(9)(A); USCIS Form I-212 instructions | www.uscis.gov |
 | `pr-sc-er` | 8 C.F.R. § 235.3(b)(2)(i) | ecfr.io |
-| `pr-sc-status-verified` | 8 C.F.R. § 235.6(a)(1) | www.ecfr.gov |
-| `pr-sc-minor` | 8 C.F.R. § 236.3 | www.ecfr.gov |
-| `pr-sc-claimed-unverified` | 8 C.F.R. §§ 235.3(b)(5), 235.6(a)(2) | www.ecfr.gov |
-| `rd-p-roger` | ACP 125, Communications Instructions — Radiotelephone Procedures (prowords) | en.wikipedia.org |
-| `rd-p-wilco` | ACP 125, Communications Instructions — Radiotelephone Procedures (prowords) | en.wikipedia.org |
-| `rd-p-say-again` | ACP 125, Communications Instructions — Radiotelephone Procedures (prowords) | en.wikipedia.org |
-| `rd-p-over` | ACP 125, Communications Instructions — Radiotelephone Procedures (prowords) | en.wikipedia.org |
-| `rd-p-out` | ACP 125, Communications Instructions — Radiotelephone Procedures (prowords) | en.wikipedia.org |
-| `rd-p-i-spell` | ACP 125, Communications Instructions — Radiotelephone Procedures (prowords) | en.wikipedia.org |
-| `rd-p-correction` | ACP 125, Communications Instructions — Radiotelephone Procedures (prowords) | en.wikipedia.org |
-| `rd-p-break` | ACP 125, Communications Instructions — Radiotelephone Procedures (prowords) | en.wikipedia.org |
-| `rd-p-wait` | ACP 125, Communications Instructions — Radiotelephone Procedures (prowords) | en.wikipedia.org |
-| `rd-p-overout` | ACP 125, Communications Instructions — Radiotelephone Procedures (prowords) | en.wikipedia.org |
-| `rd-sc-wilco` | ACP 125, Communications Instructions — Radiotelephone Procedures (prowords) | en.wikipedia.org |
-| `rd-sc-sayagain` | ACP 125, Communications Instructions — Radiotelephone Procedures (prowords) | en.wikipedia.org |
-| `rd-pr-why` | FEMA, NIMS Plain Language Guidance | www.alicetraining.com |
-| `rd-pr-radiocheck` | ACP 125, Communications Instructions — Radiotelephone Procedures (signal strength and readability) | en.wikipedia.org |
-| `rd-pr-report` | ACP 125, Communications Instructions — Radiotelephone Procedures (signal strength and readability) | en.wikipedia.org |
-| `rd-pr-spell` | U.S. Coast Guard Radiotelephone Handbook (I SPELL), via San Francisco ACS phonetics guide | sf.gov |
-| `rd-e-listen` | NIFC, "Tune In to Radio Discipline" (wildland fire radio guidance) | www.nifc.gov |
-| `rd-e-think` | NIFC, "Tune In to Radio Discipline" (wildland fire radio guidance) | www.nifc.gov |
-| `rd-e-brief` | NIFC, "Tune In to Radio Discipline" (wildland fire radio guidance) | www.nifc.gov |
-| `rd-e-pause` | Two-way radio training guides (common practice) | open-exam-prep.com |
-| `rd-e-voice` | Two-way radio training guides (common practice) | open-exam-prep.com |
-| `rd-e-call` | Two-way radio training guides (common practice) | open-exam-prep.com |
-| `rd-e-sensitive` | Two-way radio training guides (common practice) | open-exam-prep.com |
-| `rd-e-emergency` | NIFC, "Tune In to Radio Discipline" (wildland fire radio guidance) | www.nifc.gov |
-| `rd-e-sc-double` | NIFC, "Tune In to Radio Discipline" (wildland fire radio guidance) | www.nifc.gov |
-| `rd-e-order` | Two-way radio training guides (common practice) | open-exam-prep.com |
-| `es-w9` | CDC, Preventing Hypothermia (first aid) | www.cdc.gov |
-| `es-w13` | CDC, Preventing Hypothermia (warning signs) | www.cdc.gov |
-| `es-w14` | CDC, Preventing Frostbite (first aid) | www.cdc.gov |
 | `st-1357-a4` | 8 U.S.C. § 1357(a)(4) | lawofselfdefense.com |
 | `st-1357-a5` | 8 U.S.C. § 1357(a)(5) | lawofselfdefense.com |
 | `st-1324-i` | 8 U.S.C. § 1324(a)(1)(A)(i) | law.counselstack.com |
@@ -207,7 +88,6 @@ These were confirmed through secondary sources (encyclopedia, case-brief sites, 
 | `st-1595a` | 19 U.S.C. § 1595a(a)–(c) | law.counselstack.com |
 | `st-2873-d` | 8 C.F.R. § 287.3(d) | syfert.com |
 | `st-2878-c2ii` | 8 C.F.R. § 287.8(c)(2)(ii) | www.aclu-co.org |
-| `st-2878-c2vii` | 8 C.F.R. § 287.8(c)(2)(vii) | www.ecfr.gov |
 | `st-2878-f2` | 8 C.F.R. § 287.8(f)(2), (f)(4) | agworkforce.cals.cornell.edu |
 | `st-1324-a2` | 8 U.S.C. § 1324(a)(2) | www.justice.gov |
 | `st-18-545` | 18 U.S.C. § 545 | www.casemine.com |
@@ -302,10 +182,7 @@ These were confirmed through secondary sources (encyclopedia, case-brief sites, 
 | `trk-lost-retry` | Nellemann, Kearney & Nårstad, Sign and the Art of Tracking (INTERPOL / UNEP GRID-Arendal, 2013, 2nd printing), p. 32 | bibsok.no |
 | `trk-lost-why` | Nellemann, Kearney & Nårstad, Sign and the Art of Tracking (INTERPOL / UNEP GRID-Arendal, 2013, 2nd printing), p. 11, 30 | bibsok.no |
 | `vi-b1` | 8 U.S.C. § 1101(a)(15)(B); USCIS B-1 page | www.uscis.gov |
-| `vi-b2` | 8 U.S.C. § 1101(a)(15)(B); travel.state.gov Visitor Visa | travel.state.gov |
 | `vi-b1b2` | 8 C.F.R. § 214.2(b)(1) | aila.org |
-| `vi-c1d` | 8 U.S.C. § 1101(a)(15)(C), (D); travel.state.gov Crewmember Visa | travel.state.gov |
-| `vi-ca-visitor` | travel.state.gov Visitor Visa; CBP I-94 page | travel.state.gov |
 | `vi-tn` | 8 C.F.R. § 214.6; USCIS TN page | www.uscis.gov |
 | `vi-td` | USCIS Policy Manual, Vol. 2, Part P, Ch. 5 | www.uscis.gov |
 | `vi-register` | USCIS Alien Registration Requirement; 91 Fed. Reg. 39248 (June 29, 2026) | www.uscis.gov |
@@ -325,7 +202,6 @@ These were confirmed through secondary sources (encyclopedia, case-brief sites, 
 | `vi-m1` | 8 U.S.C. § 1101(a)(15)(M); USCIS Policy Manual, Vol. 2, Part F, Ch. 8 | www.uscis.gov |
 | `vi-j1` | 8 U.S.C. § 1101(a)(15)(J); USCIS Policy Manual, Vol. 2, Part D, Ch. 3 | www.uscis.gov |
 | `vi-j2` | USCIS Policy Manual, Vol. 2, Part D, Ch. 6 | www.uscis.gov |
-| `vi-212e` | INA § 212(e); travel.state.gov waiver page | travel.state.gov |
 | `vi-fm-mc` | USCIS Policy Manual, Vol. 2, Part F | www.uscis.gov |
 | `vi-k1` | 8 U.S.C. § 1101(a)(15)(K)(i); USCIS fiancé(e) page | www.uscis.gov |
 | `vi-k2` | 8 U.S.C. § 1101(a)(15)(K)(iii); USCIS fiancé(e) page | www.uscis.gov |
@@ -341,19 +217,15 @@ These were confirmed through secondary sources (encyclopedia, case-brief sites, 
 | `vi-ut-mc` | 8 U.S.C. § 1101(a)(15)(T); USCIS T page | www.uscis.gov |
 | `vi-i551` | USCIS international travel as a permanent resident | www.uscis.gov |
 | `vi-i327` | USCIS international travel as a permanent resident | www.uscis.gov |
-| `vi-sb1` | travel.state.gov Returning Resident Visas | travel.state.gov |
 | `vi-i766` | USCIS Employment Authorization Document page | www.uscis.gov |
 | `vi-i512` | USCIS Travel Documents page | www.uscis.gov |
 | `vi-i571` | USCIS Form I-131 instructions | www.uscis.gov |
-| `vi-ppcard` | travel.state.gov passport card page | travel.state.gov |
 | `vi-natcert` | USCIS Policy Manual, Vol. 12, Part K | www.uscis.gov |
 | `vi-anumber` | USCIS glossary | www.uscis.gov |
 | `vi-lpr-rule` | INA § 101(a)(13)(C)(ii); USCIS international travel page | www.uscis.gov |
 | `vi-222g` | INA § 222(g); 9 FAM 302.1 | fam.state.gov |
-| `vi-sc-b2-work` | 8 C.F.R. § 214.1(e); travel.state.gov Visitor Visa | travel.state.gov |
 | `vi-sc-tn-employer` | USCIS Policy Manual, Vol. 2, Part P, Ch. 5 | www.uscis.gov |
 | `vi-sc-lpr-14mo` | INA § 101(a)(13)(C)(ii); USCIS international travel page | www.uscis.gov |
-| `vi-sc-bcc-zone` | 8 C.F.R. § 235.1(h); travel.state.gov Border Crossing Card | travel.state.gov |
 | `vi-sc-h2a-left` | 8 C.F.R. § 214.2(h)(5)(vi); H-2 modernization rule (eff. Jan. 17, 2025) | www.federalregister.gov |
 | `vi-sc-h1b-port` | INA § 214(n); USCIS H-1B page | www.uscis.gov |
 <!-- secondary:end -->

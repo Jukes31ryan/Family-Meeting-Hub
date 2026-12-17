@@ -368,7 +368,7 @@ export default {
     setup:"You suspect smuggling but don't yet have reasonable suspicion. The car then rolls through a stop sign.",
     q:"Can you stop it for the stop sign?",
     choices:["Yes: Whren. Objective probable cause of a violation makes the stop valid","No: your real motive is immigration","Only if you tell the driver your real reason","No: Brignoni-Ponce"],
-    answer:0, explain:"Subjective motive is irrelevant under the Fourth Amendment if the traffic violation is real. Rodriguez still limits how long you can hold the car.",
+    answer:0, explain:"Subjective motive is irrelevant under the Fourth Amendment if the traffic violation is real. Rodriguez still limits how long you can hold the car.", flag:"This assumes you have authority to enforce that traffic law. For a federal agent that isn't automatic, so know what your state allows.",
     source:"Whren v. United States, 517 U.S. 806 (1996)", verified:"https://law.justia.com/cases/federal/us/517/806/" },
   { id:"cl-sc-bus", type:"scenario", cat:"Which Case Governs?",
     setup:"On a transportation check you board a bus and ask passengers where they're headed and about their status. You don't block the aisle or hold anyone's documents.",

@@ -25,7 +25,6 @@ The build fails on any validation error: bad schema, duplicate IDs, an MC answer
   source:"392 U.S. 1 (1968)",  // falls back to category, then deck
   flag:"Where this differs from common doctrine",   // optional, shown as a warning
   binding:"SCOTUS"|"2d Cir."|"persuasive (9th Cir.)"|"statute"|"regulation"|"policy", // optional
-  speak:"text for audio",      // optional; uses the deck's lang (es-MX / fr-CA)
 
   // flip
   front, back, note,
@@ -36,7 +35,7 @@ The build fails on any validation error: bad schema, duplicate IDs, an MC answer
 ```
 
 Deck files export `{ meta:{id,name,short,color,lang,order,blurb,source,subModes}, categories:{...}, cards:[...] }`.
-Files without `meta` (`spanish-grammar.js`, `spanish-verbs.js`) are sub-mode data.
+A file without `meta` (`field.js`) is sub-mode data.
 
 ## Field Problems
 
@@ -57,4 +56,8 @@ The build scans every card. Generic patterns (named stations/sectors, AOR, senso
 
 ## Progress storage
 
-Keys use the `pk_` prefix. On first load, Patrol Español v1 progress (`pe_*`) is copied over once, with card IDs mapped `p12` → `es-p12`; the `pe_*` keys are left in place. iOS gives each home-screen app separate storage, so **Backup & reset** on the home screen exports and imports progress as text, and accepts a v1 export too.
+Keys use the `pk_` prefix. iOS gives each home-screen app separate storage, so **Backup & reset** on the home screen exports and imports progress as text.
+
+## Removed decks (Dec 2026)
+
+Spanish, Land Nav, Radio and BP History were taken out. The last version with them is commit `6a1161d`. Card history for them stays on the device, so restoring a deck file brings its progress back. Radio should stay out: it carried BP 10-codes.

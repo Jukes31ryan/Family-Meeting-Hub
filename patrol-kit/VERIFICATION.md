@@ -97,6 +97,43 @@ Verification method (Oct 2026): web search results quoting the primary source (o
 | `cl-sc-reapproach` | Edwards v. Arizona, 451 U.S. 477 (1981) | https://www.law.cornell.edu/supremecourt/text/451/477 |
 | `cl-sc-bivens` | Egbert v. Boule, 596 U.S. 482 (2022) | https://law.justia.com/cases/federal/us/596/21-147/ |
 
+## Custody & Court
+
+| Card | Source | Checked against |
+|---|---|---|
+| `cc-uac-def` | 6 U.S.C. § 279(g)(2) | https://www.govinfo.gov/link/uscode/6/279?link-type=html |
+| `cc-sc-aunt` | 6 U.S.C. § 279(g)(2) | https://www.govinfo.gov/link/uscode/6/279?link-type=html |
+| `cc-uac-72` | 8 U.S.C. § 1232(b)(3) | https://www.law.cornell.edu/uscode/text/8/1232 |
+| `cc-uac-48` | 8 U.S.C. § 1232(b)(2) | https://www.law.cornell.edu/uscode/text/8/1232 |
+| `cc-canada-kid` | 8 U.S.C. § 1232(a)(2), (a)(4) | https://www.law.cornell.edu/uscode/text/8/1232 |
+| `cc-sc-screen` | 8 U.S.C. § 1232(a)(4) | https://www.law.cornell.edu/uscode/text/8/1232 |
+| `cc-parent-doubt` | 8 C.F.R. § 236.3(b) | https://www.law.cornell.edu/cfr/text/8/236.3 |
+| `cc-minor-hold` | 8 C.F.R. § 236.3(g)(2) | https://www.law.cornell.edu/cfr/text/8/236.3 |
+| `cc-minor-food` | CBP National Standards on Transport, Escort, Detention, and Search (TEDS), Oct. 2015, § 5.6 | https://cuellar.house.gov/uploadedfiles/uac_detention_standards_7.3.19.pdf |
+| `cc-consular-all` | 8 C.F.R. § 236.1(e) | https://www.ecfr.gov/current/title-8/chapter-I/subchapter-B/part-236/subpart-A |
+| `cc-consular-list` | 8 C.F.R. § 236.1(e) | https://www.ecfr.gov/current/title-8/chapter-I/subchapter-B/part-236/subpart-A |
+| `cc-consular-which` | 8 C.F.R. § 236.1(e); U.S. Dept. of State consular notification card | https://travel.state.gov/content/dam/travel/cna_pdf/272764_CNA_Pocket_Card_LR1.pdf |
+| `cc-consular-asylum` | 8 C.F.R. § 236.1(e) | https://www.ecfr.gov/current/title-8/chapter-I/subchapter-B/part-236/subpart-A |
+| `cc-consular-record` | U.S. Dept. of State, consular notification card | https://travel.state.gov/content/dam/travel/cna_pdf/272764_CNA_Pocket_Card_LR1.pdf |
+| `cc-72-hold` | CBP National Standards on Transport, Escort, Detention, and Search (TEDS), Oct. 2015, § 4.1 | https://www.judiciary.senate.gov/download/hirono-qfr-19_-attachment-a?download=1 |
+| `cc-medical-ask` | CBP National Standards on Transport, Escort, Detention, and Search (TEDS), Oct. 2015, § 4.3 | https://www.judiciary.senate.gov/download/hirono-qfr-19_-attachment-a?download=1 |
+| `cc-medical-911` | CBP National Standards on Transport, Escort, Detention, and Search (TEDS), Oct. 2015, § 4.10 | https://www.judiciary.senate.gov/download/hirono-qfr-19_-attachment-a?download=1 |
+| `cc-atrisk` | CBP National Standards on Transport, Escort, Detention, and Search (TEDS), Oct. 2015, § 8.0 | https://www.judiciary.senate.gov/download/hirono-qfr-19_-attachment-a?download=1 |
+| `cc-pregnant` | CBP National Standards on Transport, Escort, Detention, and Search (TEDS), Oct. 2015, § 5.7 | https://www.judiciary.senate.gov/download/hirono-qfr-19_-attachment-a?download=1 |
+| `cc-food-tool` | CBP National Standards on Transport, Escort, Detention, and Search (TEDS), Oct. 2015, § 4.13 | https://cuellar.house.gov/uploadedfiles/uac_detention_standards_7.3.19.pdf |
+| `cc-property` | CBP National Standards on Transport, Escort, Detention, and Search (TEDS), Oct. 2015, § 7.1 | https://www.judiciary.senate.gov/download/hirono-qfr-19_-attachment-a?download=1 |
+| `cc-brady` | Brady v. Maryland, 373 U.S. 83 (1963) | https://www.law.cornell.edu/supct/html/93-7927.ZS.html |
+| `cc-kyles` | Kyles v. Whitley, 514 U.S. 419 (1995) | https://www.law.cornell.edu/supremecourt/text/514/419 |
+| `cc-giglio` | Giglio v. United States, 405 U.S. 150 (1972) | https://www.govinfo.gov/content/pkg/USCOURTS-nmd-2_05-cr-00924/pdf/USCOURTS-nmd-2_05-cr-00924-4.pdf |
+| `cc-sc-witness` | United States v. Valenzuela-Bernal, 458 U.S. 858 (1982) | https://supreme.justia.com/cases/federal/us/458/858/ |
+| `cc-youngblood` | Arizona v. Youngblood, 488 U.S. 51 (1988) | https://www.law.cornell.edu/supremecourt/text/540/544 |
+| `cc-corley` | Corley v. United States, 556 U.S. 303 (2009); 18 U.S.C. § 3501(c) | https://supreme.justia.com/cases/federal/us/556/303/ |
+| `cc-authenticate` | Fed. R. Evid. 901(a) | https://www.law.cornell.edu/uscode/text/28a/courtrules-Evid/article-IX |
+| `cc-jencks` | 18 U.S.C. § 3500 | https://www.law.cornell.edu/uscode/text/18/3500 |
+| `cc-refresh` | Fed. R. Evid. 612 | https://www.law.cornell.edu/rules/fre/rule_612 |
+| `cc-recorded` | Fed. R. Evid. 803(5) | https://www.law.cornell.edu/rules/fre/rule_803 |
+| `cc-touhy` | 6 C.F.R. §§ 5.43, 5.44 | https://www.law.cornell.edu/cfr/text/6/5.43 |
+
 ## Use of Force
 
 | Card | Source | Checked against |
@@ -157,115 +194,6 @@ Verification method (Oct 2026): web search results quoting the primary source (o
 | `uf-sc-warning-shot` | CBP Use of Force Policy, HB 4500-002A (Jan. 2021) | https://www.cbp.gov/sites/default/files/assets/documents/2021-Jul/cbp-use-of-force-policy_4500-002A.pdf |
 | `uf-sc-pursuit` | CBP Directive No. 4510-026B (Dec. 2, 2025) | https://www.cbp.gov/sites/default/files/2025-12/intc-44545_-_cbp_directive_no._4510-026b_usbp_redacted.pdf |
 
-## BP History
-
-| Card | Source | Checked against |
-|---|---|---|
-| `hi-watchmen` | Congressional Record, H. Con. Res. 122 (1999); Wikipedia, "United States Border Patrol" | https://www.govinfo.gov/content/pkg/CRECB-1999-pt20/html/CRECB-1999-pt20-Pg29561.htm |
-| `hi-chinese-exclusion` | CBP, history pages and timeline (cbp.gov) (Jeff Milton timeline entry) | https://cbp.gov/about/history/timeline/timeline-date/jefferson-davis-milton-aka-jeff-milton-1861-1947 |
-| `hi-milton` | CBP, history pages and timeline (cbp.gov); HonorFirst.com (retired-agent history site; secondary) | https://cbp.gov/about/history/timeline/timeline-date/jefferson-davis-milton-aka-jeff-milton-1861-1947 |
-| `hi-1915` | Wikipedia, "United States Border Patrol" (secondary) | https://en.wikipedia.org/wiki/United_States_Border_Patrol |
-| `hi-1924-act` | CBP, history pages and timeline (cbp.gov), "1924: Border Patrol Established" | https://www.cbp.gov/about/history/1924-border-patrol-established |
-| `hi-1924-mc` | CBP, history pages and timeline (cbp.gov), "1924: Border Patrol Established" | https://www.cbp.gov/about/history/1924-border-patrol-established |
-| `hi-first-force` | National Border Patrol Museum, "History" (borderpatrolmuseum.com) | https://borderpatrolmuseum.com/history/ |
-| `hi-pay` | National Border Patrol Museum, "History" (borderpatrolmuseum.com) | https://borderpatrolmuseum.com/history/ |
-| `hi-equip` | National Border Patrol Museum, "History" (borderpatrolmuseum.com) | https://borderpatrolmuseum.com/history/ |
-| `hi-recruits` | National Border Patrol Museum, "History" (borderpatrolmuseum.com) | https://borderpatrolmuseum.com/history/ |
-| `hi-uniform` | National Border Patrol Museum, "History" (borderpatrolmuseum.com); HonorFirst.com (retired-agent history site; secondary), "How has the USBP uniform evolved?" | https://www.honorfirst.com/how-has-the-usbp-uniform-evolved.html |
-| `hi-1925-seacoast` | CBP, history pages and timeline (cbp.gov), "1924: Border Patrol Established" | https://www.cbp.gov/about/history/1924-border-patrol-established |
-| `hi-1940-doj` | National Border Patrol Museum, "History" (borderpatrolmuseum.com); SAGE Encyclopedia of Economics and Society, "Border Patrol" | https://borderpatrolmuseum.com/history/ |
-| `hi-wwii` | National Border Patrol Museum, "History" (borderpatrolmuseum.com) | https://borderpatrolmuseum.com/history/ |
-| `hi-1946` | Washington University Law Review article on Border Patrol search authority (secondary); 8 U.S.C. § 1357(a)(3) | https://journals.library.wustl.edu/lawreview/article/3012/galley/19845/view |
-| `hi-1970-title` | HonorFirst.com (retired-agent history site; secondary), "This Week in USBP History" | https://honorfirst.com/this-week-in-usbp-history-blog/this-week-in-usbp-histroy-vol-147 |
-| `hi-cpa` | HonorFirst.com (retired-agent history site; secondary), "This Week in USBP History" | https://www.honorfirst.com/this-week-in-usbp-history-blog/archives/05-2023 |
-| `hi-hold-line` | DOJ Office of Inspector General, Special Report on Operation Gatekeeper (1998) | https://oig.justice.gov/sites/default/files/archive/special/9807/exec.htm |
-| `hi-2003-cbp` | CBP, history pages and timeline (cbp.gov), timeline: March 1, 2003 | https://www.cbp.gov/about/history/timeline/timeline-date/march-1-2003 |
-| `hi-2003-mc` | CBP, history pages and timeline (cbp.gov), timeline: March 1, 2003 | https://www.cbp.gov/about/history/timeline/timeline-date/march-1-2003 |
-| `hi-centennial` | U.S. Sen. Susan Collins press release (May 28, 2024) | https://www.collins.senate.gov/newsroom/collins-king-celebrate-todays-100th-anniversary-of-the-us-border-patrol |
-| `hi-order-early` | CBP, history pages and timeline (cbp.gov); National Border Patrol Museum, "History" (borderpatrolmuseum.com) | https://borderpatrolmuseum.com/history/ |
-| `hi-order-modern` | CBP, history pages and timeline (cbp.gov); HonorFirst.com (retired-agent history site; secondary) | https://www.cbp.gov/about/history/timeline/timeline-date/march-1-2003 |
-| `hi-chigas` | CBP, history pages and timeline (cbp.gov), timeline: December 3, 1934 | https://www.cbp.gov/about/history/timeline/timeline-date/december-3-1934 |
-| `hi-chigas-subjects` | CBP, history pages and timeline (cbp.gov), "Border Patrol Academy Unified in Artesia" | https://www.cbp.gov/about/history/cbp-20-20-establishment/border-patrol-academy-unified-in-artesia |
-| `hi-academy-1936` | CBP, history pages and timeline (cbp.gov), "Border Patrol Academy Unified in Artesia" | https://www.cbp.gov/about/history/cbp-20-20-establishment/border-patrol-academy-unified-in-artesia |
-| `hi-glynco` | CBP, history pages and timeline (cbp.gov), "Border Patrol Academy Unified in Artesia"; FLETC history | https://www.cbp.gov/about/history/cbp-20-20-establishment/border-patrol-academy-unified-in-artesia |
-| `hi-artesia` | CBP, history pages and timeline (cbp.gov), "Border Patrol Academy Unified in Artesia" | https://www.cbp.gov/about/history/cbp-20-20-establishment/border-patrol-academy-unified-in-artesia |
-| `hi-academy-order` | CBP, history pages and timeline (cbp.gov), "Border Patrol Academy Unified in Artesia" | https://www.cbp.gov/about/history/cbp-20-20-establishment/border-patrol-academy-unified-in-artesia |
-| `hi-autogiro` | National Border Patrol Museum, "History" (borderpatrolmuseum.com) | https://borderpatrolmuseum.com/history/ |
-| `hi-bortac` | Wikipedia, "BORTAC" (secondary); Grey Dynamics (secondary) | https://en.wikipedia.org/wiki/BORTAC |
-| `hi-borstar` | Archived Border Patrol BORSTAR history (govdocs); DHS, "CBP Search and Rescue Efforts for FY 2015" | https://corpora.tika.apache.org/base/docs/govdocs1/613/613211.html |
-| `hi-borstar-why` | DHS, "Customs and Border Protection Search and Rescue Efforts for FY 2015" | https://dhs.gov/sites/default/files/publications/Customs%20and%20Border%20Protection%20-%20Search%20and%20Rescue%20Efforts%20for%20FY%202015.pdf |
-| `hi-sog` | Wikipedia, "BORTAC" and "Border Patrol Search, Trauma, and Rescue" (secondary) | https://en.wikipedia.org/wiki/Border_Patrol_Search,_Trauma,_and_Rescue |
-| `hi-units-mc` | Wikipedia, "BORTAC" (secondary); CBP, history pages and timeline (cbp.gov) | https://en.wikipedia.org/wiki/BORTAC |
-| `hi-nb-districts` | HonorFirst.com (retired-agent history site; secondary), "Which was the first sector?" | https://www.honorfirst.com/which-was-the-first-sector.html |
-| `hi-nb-prohibition` | CBP, history pages and timeline (cbp.gov), Detroit station history; SAGE Encyclopedia of Economics and Society, "Border Patrol" | https://www.cbp.gov/border-security/along-us-borders/border-patrol-sectors/detroit-sector-selfridge-angb-michigan/detroit-station |
-| `hi-nb-prohibition-mc` | CBP, history pages and timeline (cbp.gov), Detroit sector history | https://cbp.gov/border-security/along-us-borders/border-patrol-sectors/detroit-sector |
-| `hi-nb-detroit-growth` | CBP, history pages and timeline (cbp.gov), Detroit sector history | https://cbp.gov/border-security/along-us-borders/border-patrol-sectors/detroit-sector |
-| `hi-nb-davenport` | CBP, history pages and timeline (cbp.gov), Detroit sector history | https://cbp.gov/border-security/along-us-borders/border-patrol-sectors/detroit-sector |
-| `hi-nb-patriot` | Britannica, "USA PATRIOT Act"; Sen. Patrick Leahy floor statement (2001) | https://avalon.law.yale.edu/sept11/leahy_003.asp |
-| `hi-nb-sectors` | CBP, USBP sector profile FY2018 | https://www.CBP.gov/sites/default/files/assets/documents/2019-May/Sector%20Profile%20FY18.pdf |
-| `hi-honor-first` | HonorFirst.com (retired-agent history site; secondary), "When and where did Honor First originate?" | https://www.honorfirst.com/when-and-where-did-honor-first-originate.html |
-| `hi-honor-meaning` | HonorFirst.com (retired-agent history site; secondary), "Honor First and esprit de corps" | https://honorfirst.com/honor-first-and-esprit-de-corps.html |
-| `hi-motto-mc` | HonorFirst.com (retired-agent history site; secondary) | https://www.honorfirst.com/when-and-where-did-honor-first-originate.html |
-| `hi-badge-finish` | CBP, Border Patrol General Order 42, First Amendment, Sixth Supplement (Apr. 4, 1928) | https://WWW.CBP.GOV/sites/default/files/assets/documents/2018-Oct/usbp-first-amendment-sixth-supplement-19280404.pdf |
-| `hi-badge-cloth` | HonorFirst.com (retired-agent history site; secondary), "How has the USBP uniform evolved?" | https://www.honorfirst.com/how-has-the-usbp-uniform-evolved.html |
-| `hi-museum` | National Border Patrol Museum, "About Us" | https://borderpatrolmuseum.com/about-us/ |
-| `hi-memorial` | Homeland Security Today, "U.S. Border Patrol Honors Fallen Heroes"; CBP media release | https://www.hstoday.us/subject-matter-areas/border-security/u-s-border-patrol-honors-fallen-heroes/ |
-
-## Land Nav
-
-| Card | Source | Checked against |
-|---|---|---|
-| `ln-azimuth` | TC 3-25.26, Map Reading and Land Navigation (U.S. Army) | https://en.wikipedia.org/wiki/Azimuth |
-| `ln-norths` | TC 3-25.26, Map Reading and Land Navigation (U.S. Army) | https://maptools.com/learn/north-references |
-| `ln-norths-mc` | TC 3-25.26, Map Reading and Land Navigation (U.S. Army) | https://maptools.com/learn/north-references |
-| `ln-orient` | TC 3-25.26, Map Reading and Land Navigation (U.S. Army) | https://sofrep.com/specialoperations/selection-land-nav-basics-pinpoint-location-orient-map/ |
-| `ln-terrain-assoc` | TC 3-25.26, ch. 11 (terrain association navigation) | https://armyrotc.mst.edu/media/academic/armyrotc/documents/manualsadpadrpfmetc/TC 3-25.26.pdf |
-| `ln-dead-reckoning` | TC 3-25.26, ch. 11 (dead reckoning navigation) | https://armyrotc.mst.edu/media/academic/armyrotc/documents/manualsadpadrpfmetc/TC 3-25.26.pdf |
-| `ln-handrail` | Orienteering technique (common land-navigation usage; not TC 3-25.26 wording) | https://brainscape.com/flashcards/navigation-definitions-8369224/packs/14191102 |
-| `ln-catching` | Orienteering technique (common land-navigation usage; not TC 3-25.26 wording) | https://www.theoutbound.com/sarah-seads/3-easy-steps-to-navigating-the-backcountry |
-| `ln-collecting` | Orienteering technique (common land-navigation usage; not TC 3-25.26 wording) | https://www.theoutbound.com/sarah-seads/3-easy-steps-to-navigating-the-backcountry |
-| `ln-attack` | Orienteering technique (common land-navigation usage; not TC 3-25.26 wording) | https://oq.orienteering.asn.au/forms-and-downloads/download/attack-points-pamphlet-2 |
-| `ln-holds` | TC 3-25.26, Map Reading and Land Navigation (U.S. Army) | https://www.trngcmd.marines.mil/Portals/207/Docs/TBS/B170249Lensatic%20Compass.pdf |
-| `ln-detour` | USMC detour method; TC 3-25.26 (bypassing obstacles) | https://snipercentral.com/nav-bypass.htm |
-| `ln-stop` | STOP mnemonic (common wilderness-navigation practice) | https://www.people.vcu.edu/~albest/troop700/documents/StayingFoundWhatIfLost.pdf |
-| `ln-sc-handrail` | Orienteering technique (common land-navigation usage; not TC 3-25.26 wording) | https://brainscape.com/flashcards/navigation-definitions-8369224/packs/14191102 |
-| `ln-sc-catching` | Orienteering technique (common land-navigation usage; not TC 3-25.26 wording) | https://www.theoutbound.com/sarah-seads/3-easy-steps-to-navigating-the-backcountry |
-| `ln-sc-attack` | Orienteering technique (common land-navigation usage; not TC 3-25.26 wording) | https://oq.orienteering.asn.au/forms-and-downloads/download/attack-points-pamphlet-2 |
-| `ln-sc-fog` | TC 3-25.26, ch. 11 (dead reckoning navigation) | https://armyrotc.mst.edu/media/academic/armyrotc/documents/manualsadpadrpfmetc/TC 3-25.26.pdf |
-| `ln-sc-hold` | TC 3-25.26, Map Reading and Land Navigation (U.S. Army) | https://www.trngcmd.marines.mil/Portals/207/Docs/TBS/B170249Lensatic%20Compass.pdf |
-| `ln-backaz` | TC 3-25.26, Map Reading and Land Navigation (U.S. Army) | https://en.wikipedia.org/wiki/Land_navigation |
-| `ln-backaz-calc` | TC 3-25.26, Map Reading and Land Navigation (U.S. Army) | https://en.wikipedia.org/wiki/Land_navigation |
-| `ln-declination` | TC 3-25.26, Map Reading and Land Navigation (U.S. Army) | https://maptools.com/learn/north-references |
-| `ln-pace-count` | TC 3-25.26, Map Reading and Land Navigation (U.S. Army) | https://en.wikipedia.org/wiki/Land_navigation |
-| `ln-vehicle` | TC 3-25.26, Map Reading and Land Navigation (U.S. Army) | https://www.trngcmd.marines.mil/Portals/207/Docs/TBS/B170249Lensatic%20Compass.pdf |
-| `ln-pace-factors` | TC 3-25.26, Map Reading and Land Navigation (U.S. Army) | https://en.wikipedia.org/wiki/Land_navigation |
-| `ln-pace-snow` | TC 3-25.26, Map Reading and Land Navigation (U.S. Army) | https://en.wikipedia.org/wiki/Land_navigation |
-| `ln-t-hill` | TC 3-25.26, Map Reading and Land Navigation (U.S. Army) | https://www.land-navigation.com/terrain-features.html |
-| `ln-t-saddle` | TC 3-25.26, Map Reading and Land Navigation (U.S. Army) | https://www.land-navigation.com/terrain-features.html |
-| `ln-t-valley` | TC 3-25.26, Map Reading and Land Navigation (U.S. Army) | https://www.land-navigation.com/terrain-features.html |
-| `ln-t-ridge` | TC 3-25.26, Map Reading and Land Navigation (U.S. Army) | https://www.land-navigation.com/terrain-features.html |
-| `ln-t-depression` | TC 3-25.26, Map Reading and Land Navigation (U.S. Army) | https://www.land-navigation.com/terrain-features.html |
-| `ln-t-draw` | TC 3-25.26, Map Reading and Land Navigation (U.S. Army) | https://www.land-navigation.com/terrain-features.html |
-| `ln-t-spur` | TC 3-25.26, Map Reading and Land Navigation (U.S. Army) | https://www.land-navigation.com/terrain-features.html |
-| `ln-t-cliff` | TC 3-25.26, Map Reading and Land Navigation (U.S. Army) | https://www.land-navigation.com/terrain-features.html |
-| `ln-color-mc` | TC 3-25.26, Map Reading and Land Navigation (U.S. Army) | https://www.trngcmd.marines.mil/Portals/207/Docs/FMTBE/Student%20Materials/FMSO%20Manual/212.pdf |
-| `ln-slope-mc` | TC 3-25.26, Map Reading and Land Navigation (U.S. Army) | https://alanwood.co.uk/news/understanding-contour-lines-on-topographic-maps |
-| `ln-m-margin` | TC 3-25.26, ch. 3 (marginal information and symbols) | https://www.uakron.edu/armyrotc/MS1/8.pdf |
-| `ln-m-legend` | TC 3-25.26, ch. 3 (marginal information and symbols) | https://www.uakron.edu/armyrotc/MS1/krause-msl1-mapreading.pdf |
-| `ln-m-colors` | TC 3-25.26, Map Reading and Land Navigation (U.S. Army) | https://www.uakron.edu/armyrotc/MS1/krause-msl1-mapreading.pdf |
-| `ln-m-bar-scale` | TC 3-25.26, Map Reading and Land Navigation (U.S. Army) | https://www.trngcmd.marines.mil/Portals/207/Docs/FMTBE/Student%20Materials/FMSO%20Manual/212.pdf |
-| `ln-m-contour` | TC 3-25.26, Map Reading and Land Navigation (U.S. Army) | https://alanwood.co.uk/news/understanding-contour-lines-on-topographic-maps |
-| `ln-m-interval` | TC 3-25.26, ch. 3 (marginal information and symbols) | https://www.scribd.com/doc/131278528/ch3 |
-| `ln-p-pace` | Orienteering technique (common land-navigation usage; not TC 3-25.26 wording) | https://www.baoc.org/wiki/Training/Pace_Counting |
-| `ln-p-course` | Orienteering technique (common land-navigation usage; not TC 3-25.26 wording) | https://sofrep.com/specialoperations/passing-sfas-know-pace-count/ |
-| `ln-p-beads` | Pace count beads (common military land-navigation practice) | https://en.wikipedia.org/wiki/Pace_count_beads |
-| `ln-p-eye` | Unit-of-measure range estimation (military training) | https://digital.jmpublishing.ie/i/426395/28 |
-| `ln-p-eye-mc` | Unit-of-measure range estimation (military training) | https://digital.jmpublishing.ie/i/426395/28 |
-| `ln-c-parts` | TC 3-25.26, Map Reading and Land Navigation (U.S. Army) | https://www.scribd.com/doc/131270589/ch9 |
-| `ln-c-level` | TC 3-25.26, Map Reading and Land Navigation (U.S. Army) | https://fieldandstream.com/stories/survival-stories/wilderness-survival/how-to-read-compass |
-| `ln-c-steer` | Orienteering technique (common land-navigation usage; not TC 3-25.26 wording) | https://strands.cacadets.org/strands/Strand_008/Strand_008_Handouts/TA_8-H-8_Basic_Compass_Topo_Map.pdf |
-| `ln-c-metal` | TC 3-25.26, Map Reading and Land Navigation (U.S. Army) | https://strands.cacadets.org/strands/Strand_051/Strand_051_Posters_Letter/TA_51-P-2_Map_Reading_Lensatic_Compass.pdf |
-
 ## Processing
 
 | Card | Source | Checked against |
@@ -323,88 +251,6 @@ Verification method (Oct 2026): web search results quoting the primary source (o
 | `pr-sc-minor` | 8 C.F.R. § 236.3 | https://www.ecfr.gov/current/title-8/chapter-I/subchapter-B/part-236/subpart-A/section-236.3 |
 | `pr-sc-claimed-unverified` | 8 C.F.R. §§ 235.3(b)(5), 235.6(a)(2) | https://www.ecfr.gov/current/title-8/chapter-I/subchapter-B/part-235/section-235.6 |
 
-## Radio
-
-| Card | Source | Checked against |
-|---|---|---|
-| `rd-l-a` | ICAO spelling alphabet (ICAO Annex 10) | https://skybrary.aero/articles/icao-phonetic-alphabet |
-| `rd-l-b` | ICAO spelling alphabet (ICAO Annex 10) | https://skybrary.aero/articles/icao-phonetic-alphabet |
-| `rd-l-c` | ICAO spelling alphabet (ICAO Annex 10) | https://skybrary.aero/articles/icao-phonetic-alphabet |
-| `rd-l-d` | ICAO spelling alphabet (ICAO Annex 10) | https://skybrary.aero/articles/icao-phonetic-alphabet |
-| `rd-l-e` | ICAO spelling alphabet (ICAO Annex 10) | https://skybrary.aero/articles/icao-phonetic-alphabet |
-| `rd-l-f` | ICAO spelling alphabet (ICAO Annex 10) | https://skybrary.aero/articles/icao-phonetic-alphabet |
-| `rd-l-g` | ICAO spelling alphabet (ICAO Annex 10) | https://skybrary.aero/articles/icao-phonetic-alphabet |
-| `rd-l-h` | ICAO spelling alphabet (ICAO Annex 10) | https://skybrary.aero/articles/icao-phonetic-alphabet |
-| `rd-l-i` | ICAO spelling alphabet (ICAO Annex 10) | https://skybrary.aero/articles/icao-phonetic-alphabet |
-| `rd-l-j` | ICAO spelling alphabet (ICAO Annex 10) | https://skybrary.aero/articles/icao-phonetic-alphabet |
-| `rd-l-k` | ICAO spelling alphabet (ICAO Annex 10) | https://skybrary.aero/articles/icao-phonetic-alphabet |
-| `rd-l-l` | ICAO spelling alphabet (ICAO Annex 10) | https://skybrary.aero/articles/icao-phonetic-alphabet |
-| `rd-l-m` | ICAO spelling alphabet (ICAO Annex 10) | https://skybrary.aero/articles/icao-phonetic-alphabet |
-| `rd-l-n` | ICAO spelling alphabet (ICAO Annex 10) | https://skybrary.aero/articles/icao-phonetic-alphabet |
-| `rd-l-o` | ICAO spelling alphabet (ICAO Annex 10) | https://skybrary.aero/articles/icao-phonetic-alphabet |
-| `rd-l-p` | ICAO spelling alphabet (ICAO Annex 10) | https://skybrary.aero/articles/icao-phonetic-alphabet |
-| `rd-l-q` | ICAO spelling alphabet (ICAO Annex 10) | https://skybrary.aero/articles/icao-phonetic-alphabet |
-| `rd-l-r` | ICAO spelling alphabet (ICAO Annex 10) | https://skybrary.aero/articles/icao-phonetic-alphabet |
-| `rd-l-s` | ICAO spelling alphabet (ICAO Annex 10) | https://skybrary.aero/articles/icao-phonetic-alphabet |
-| `rd-l-t` | ICAO spelling alphabet (ICAO Annex 10) | https://skybrary.aero/articles/icao-phonetic-alphabet |
-| `rd-l-u` | ICAO spelling alphabet (ICAO Annex 10) | https://skybrary.aero/articles/icao-phonetic-alphabet |
-| `rd-l-v` | ICAO spelling alphabet (ICAO Annex 10) | https://skybrary.aero/articles/icao-phonetic-alphabet |
-| `rd-l-w` | ICAO spelling alphabet (ICAO Annex 10) | https://skybrary.aero/articles/icao-phonetic-alphabet |
-| `rd-l-x` | ICAO spelling alphabet (ICAO Annex 10) | https://skybrary.aero/articles/icao-phonetic-alphabet |
-| `rd-l-y` | ICAO spelling alphabet (ICAO Annex 10) | https://skybrary.aero/articles/icao-phonetic-alphabet |
-| `rd-l-z` | ICAO spelling alphabet (ICAO Annex 10) | https://skybrary.aero/articles/icao-phonetic-alphabet |
-| `rd-l-spelling` | ICAO spelling alphabet (ICAO Annex 10) | https://skybrary.aero/articles/icao-phonetic-alphabet |
-| `rd-l-plate` | ICAO spelling alphabet (ICAO Annex 10) | https://skybrary.aero/articles/icao-phonetic-alphabet |
-| `rd-n-0` | FAA Order JO 7110.10, Ch. 2 Sec. 3 (ICAO number pronunciation) | https://www.faa.gov/Air_traffic/Publications/atpubs/fs_html/chap2_section_3.html |
-| `rd-n-1` | FAA Order JO 7110.10, Ch. 2 Sec. 3 (ICAO number pronunciation) | https://www.faa.gov/Air_traffic/Publications/atpubs/fs_html/chap2_section_3.html |
-| `rd-n-2` | FAA Order JO 7110.10, Ch. 2 Sec. 3 (ICAO number pronunciation) | https://www.faa.gov/Air_traffic/Publications/atpubs/fs_html/chap2_section_3.html |
-| `rd-n-3` | FAA Order JO 7110.10, Ch. 2 Sec. 3 (ICAO number pronunciation) | https://www.faa.gov/Air_traffic/Publications/atpubs/fs_html/chap2_section_3.html |
-| `rd-n-4` | FAA Order JO 7110.10, Ch. 2 Sec. 3 (ICAO number pronunciation) | https://www.faa.gov/Air_traffic/Publications/atpubs/fs_html/chap2_section_3.html |
-| `rd-n-5` | FAA Order JO 7110.10, Ch. 2 Sec. 3 (ICAO number pronunciation) | https://www.faa.gov/Air_traffic/Publications/atpubs/fs_html/chap2_section_3.html |
-| `rd-n-6` | FAA Order JO 7110.10, Ch. 2 Sec. 3 (ICAO number pronunciation) | https://www.faa.gov/Air_traffic/Publications/atpubs/fs_html/chap2_section_3.html |
-| `rd-n-7` | FAA Order JO 7110.10, Ch. 2 Sec. 3 (ICAO number pronunciation) | https://www.faa.gov/Air_traffic/Publications/atpubs/fs_html/chap2_section_3.html |
-| `rd-n-8` | FAA Order JO 7110.10, Ch. 2 Sec. 3 (ICAO number pronunciation) | https://www.faa.gov/Air_traffic/Publications/atpubs/fs_html/chap2_section_3.html |
-| `rd-n-9` | FAA Order JO 7110.10, Ch. 2 Sec. 3 (ICAO number pronunciation) | https://www.faa.gov/Air_traffic/Publications/atpubs/fs_html/chap2_section_3.html |
-| `rd-n-mc` | FAA Order JO 7110.10, Ch. 2 Sec. 3 (ICAO number pronunciation) | https://www.faa.gov/Air_traffic/Publications/atpubs/fs_html/chap2_section_3.html |
-| `rd-p-roger` | ACP 125, Communications Instructions — Radiotelephone Procedures (prowords) | https://en.wikipedia.org/wiki/Procedure_word |
-| `rd-p-wilco` | ACP 125, Communications Instructions — Radiotelephone Procedures (prowords) | https://en.wikipedia.org/wiki/Procedure_word |
-| `rd-p-say-again` | ACP 125, Communications Instructions — Radiotelephone Procedures (prowords) | https://en.wikipedia.org/wiki/Procedure_word |
-| `rd-p-over` | ACP 125, Communications Instructions — Radiotelephone Procedures (prowords) | https://en.wikipedia.org/wiki/Procedure_word |
-| `rd-p-out` | ACP 125, Communications Instructions — Radiotelephone Procedures (prowords) | https://en.wikipedia.org/wiki/Procedure_word |
-| `rd-p-i-spell` | ACP 125, Communications Instructions — Radiotelephone Procedures (prowords) | https://en.wikipedia.org/wiki/Procedure_word |
-| `rd-p-correction` | ACP 125, Communications Instructions — Radiotelephone Procedures (prowords) | https://en.wikipedia.org/wiki/Procedure_word |
-| `rd-p-break` | ACP 125, Communications Instructions — Radiotelephone Procedures (prowords) | https://en.wikipedia.org/wiki/Procedure_word |
-| `rd-p-wait` | ACP 125, Communications Instructions — Radiotelephone Procedures (prowords) | https://en.wikipedia.org/wiki/Procedure_word |
-| `rd-p-overout` | ACP 125, Communications Instructions — Radiotelephone Procedures (prowords) | https://en.wikipedia.org/wiki/Procedure_word |
-| `rd-sc-wilco` | ACP 125, Communications Instructions — Radiotelephone Procedures (prowords) | https://en.wikipedia.org/wiki/Procedure_word |
-| `rd-sc-sayagain` | ACP 125, Communications Instructions — Radiotelephone Procedures (prowords) | https://en.wikipedia.org/wiki/Procedure_word |
-| `rd-pr-plain` | FEMA, NIMS Plain Language Guidance; IS-315 (ICS common terminology) | https://emilms.fema.gov/is_0315a/groups/143.html |
-| `rd-pr-why` | FEMA, NIMS Plain Language Guidance | https://www.alicetraining.com/wp-content/uploads/2016/03/FEMA-Plain-Language-Guide.pdf |
-| `rd-pr-radiocheck` | ACP 125, Communications Instructions — Radiotelephone Procedures (signal strength and readability) | https://en.wikipedia.org/wiki/Signal_strength_and_readability_report |
-| `rd-pr-report` | ACP 125, Communications Instructions — Radiotelephone Procedures (signal strength and readability) | https://en.wikipedia.org/wiki/Signal_strength_and_readability_report |
-| `rd-pr-digits` | FAA Order JO 7110.10, para. 2-3-4 (numbers usage) | https://www.faa.gov/air_traffic/publications/atpubs/fs_html/chap2_section_3.html |
-| `rd-pr-digits-mc` | FAA Order JO 7110.10, para. 2-3-4 (numbers usage) | https://www.faa.gov/air_traffic/publications/atpubs/fs_html/chap2_section_3.html |
-| `rd-pr-time` | FAA Order JO 7110.10, para. 2-3-4 (numbers usage: time) | https://www.faa.gov/air_traffic/publications/atpubs/fs_html/chap2_section_3.html |
-| `rd-pr-spell` | U.S. Coast Guard Radiotelephone Handbook (I SPELL), via San Francisco ACS phonetics guide | https://sf.gov/sites/default/files/2022-07/Phonetics%20%26%20Associated%20Prowords.pdf |
-| `rd-e-listen` | NIFC, "Tune In to Radio Discipline" (wildland fire radio guidance) | https://www.nifc.gov/sites/default/files/pio/documents/TuneIntoRadioDiscipline.doc |
-| `rd-e-think` | NIFC, "Tune In to Radio Discipline" (wildland fire radio guidance) | https://www.nifc.gov/sites/default/files/pio/documents/TuneIntoRadioDiscipline.doc |
-| `rd-e-brief` | NIFC, "Tune In to Radio Discipline" (wildland fire radio guidance) | https://www.nifc.gov/sites/default/files/pio/documents/TuneIntoRadioDiscipline.doc |
-| `rd-e-pause` | Two-way radio training guides (common practice) | https://open-exam-prep.com/study-guides/dc-security-guard/communications-customer-service/radio-procedures-report-writing |
-| `rd-e-voice` | Two-way radio training guides (common practice) | https://open-exam-prep.com/study-guides/dc-security-guard/communications-customer-service/radio-procedures-report-writing |
-| `rd-e-call` | Two-way radio training guides (common practice) | https://open-exam-prep.com/study-guides/dc-security-guard/communications-customer-service/radio-procedures-report-writing |
-| `rd-e-sensitive` | Two-way radio training guides (common practice) | https://open-exam-prep.com/study-guides/dc-security-guard/communications-customer-service/radio-procedures-report-writing |
-| `rd-e-emergency` | NIFC, "Tune In to Radio Discipline" (wildland fire radio guidance) | https://www.nifc.gov/sites/default/files/pio/documents/TuneIntoRadioDiscipline.doc |
-| `rd-e-sc-double` | NIFC, "Tune In to Radio Discipline" (wildland fire radio guidance) | https://www.nifc.gov/sites/default/files/pio/documents/TuneIntoRadioDiscipline.doc |
-| `rd-e-order` | Two-way radio training guides (common practice) | https://open-exam-prep.com/study-guides/dc-security-guard/communications-customer-service/radio-procedures-report-writing |
-
-## Spanish
-
-| Card | Source | Checked against |
-|---|---|---|
-| `es-w9` | CDC, Preventing Hypothermia (first aid) | https://www.cdc.gov/winter-weather/prevention/index.html |
-| `es-w13` | CDC, Preventing Hypothermia (warning signs) | https://www.cdc.gov/winter-weather/prevention/index.html |
-| `es-w14` | CDC, Preventing Frostbite (first aid) | https://www.cdc.gov/winter-weather/prevention/preventing-frostbite.html |
-
 ## Statutes & Authority
 
 | Card | Source | Checked against |
@@ -440,7 +286,7 @@ Verification method (Oct 2026): web search results quoting the primary source (o
 | `st-1182-a6ai` | 8 U.S.C. § 1182(a)(6)(A)(i) | https://www.ca5.uscourts.gov/Opinions/pub/04/04-60234-CV0.wpd.pdf |
 | `st-1225-a` | 8 U.S.C. § 1225(a)(1), (a)(3) | https://www.govinfo.gov/content/pkg/USCODE-2017-title8/html/USCODE-2017-title8-chap12-subchapII-partIV-sec1225.htm |
 | `st-1225-b1` | 8 U.S.C. § 1225(b)(1)(A) | https://www.law.cornell.edu/uscode/text/8/lii:usc:t:8:s:1225:b |
-| `st-18-111` | 18 U.S.C. § 111 | https://www.govinfo.gov/content/pkg/USCODE-2023-title18/html/USCODE-2023-title18-partI-chap7-sec111.htm |
+| `st-18-111` | 18 U.S.C. § 111; United States v. Davis, 690 F.3d 127 (2d Cir. 2012) | https://law.justia.com/cases/federal/appellate-courts/ca2/10-4104/10-4104-2012-08-24.html |
 | `st-18-111-mc` | 18 U.S.C. § 111(b) | https://www.govinfo.gov/content/pkg/USCODE-2023-title18/html/USCODE-2023-title18-partI-chap7-sec111.htm |
 | `st-18-1001` | 18 U.S.C. § 1001(a) | https://www.law.cornell.edu/uscode/text/18/1001 |
 | `st-18-1546` | 18 U.S.C. § 1546(a) | https://www.govinfo.gov/content/pkg/USCODE-2023-title18/html/USCODE-2023-title18-partI-chap75-sec1546.htm |

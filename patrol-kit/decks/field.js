@@ -4,631 +4,979 @@
 // Inline steps add no new facts: each restates what the cards it feeds already teach (and inherits their source).
 // OPSEC: generic settings only. No places, routes, landmarks, sensors or local procedure.
 export default [
-// ---------------------------------------------------------------- 1
-{ id:"fp-roving-dusk", title:"Roving Stop at Dusk",
-  situation:"Late afternoon on a rural two-lane road a few miles from the line. An overloaded sedan with rear windows covered passes you, slows sharply, and the driver avoids eye contact.",
-  steps:[
-  { narrative:"You want to stop it. A trainee riding with you says the passengers 'look foreign'.",
-    type:"scenario", deck:"caselaw", feeds:["cl-brignoni","cl-sc-roving"],
-    setup:"Your factors: riding heavy, covered windows, abrupt slowing, avoiding eye contact, a road used to bypass the port. The trainee adds the occupants' appearance.",
-    q:"What is the legal basis for the stop, and how should appearance figure?",
-    choices:["Reasonable suspicion from the articulable factors; appearance alone can never carry it","No basis needed within 100 air miles","Probable cause is required for any roving stop","Appearance is enough near the border"],
-    answer:0, explain:"Brignoni-Ponce: specific articulable facts amounting to reasonable suspicion. Apparent ancestry can be one factor, never the whole basis." },
-  { narrative:"Defense will later argue each factor has an innocent explanation.", ref:"cl-sc-factors" },
-  { narrative:"The driver rolls down the window and answers only in Spanish.",
-    type:"mc", deck:"spanish", feeds:["es-p20"],
-    q:"Ask the driver's country of citizenship.",
-    choices:["¿De qué país es usted ciudadano?","¿Dónde vive usted?","¿Adónde va?","¿Cómo se llama usted?"],
-    answer:0, explain:"Citizenship uses ser: « ¿De qué país es usted ciudadano? ». Where someone lives or is going isn't citizenship." },
-  { narrative:"You ask when they crossed. The driver says « Hace dos días. »",
-    type:"mc", deck:"spanish", feeds:["es-p104","es-p41"],
-    q:"What did the driver tell you?",
-    choices:["Two days ago","In two days","For two days","Two times"],
-    answer:0, explain:"Hace + time = ago. « Hace dos días » = two days ago." },
-  { narrative:"A rear passenger keeps reaching under a jacket and won't show his hands.", ref:"cl-sc-passenger" },
-  { narrative:"Four occupants admit entering illegally. The driver says he was 'just giving rides'.", ref:"st-sc-driver" },
-  { narrative:"Dispatch reads back the plate and you lose the last half in static.", ref:"rd-sc-sayagain" },
-  ]},
-
-// ---------------------------------------------------------------- 2
-{ id:"fp-snow-sign", title:"Sign in Fresh Snow",
-  situation:"Early morning after overnight snow. You cut fresh foot sign of a small group heading away from the line into hardwoods. Your GPS battery is failing in the cold.",
-  steps:[
-  { narrative:"The sign runs along a stream for most of a kilometer before turning uphill.", ref:"ln-sc-handrail" },
-  { narrative:"A road crosses about 300 m past where you expect to catch them.", ref:"ln-sc-catching" },
-  { narrative:"The sign leaves the stream and heads for a small spot in thick woods, 200 m past an obvious stream junction.", ref:"ln-sc-attack" },
-  { narrative:"Deep snow, uphill, light snowfall. You're keeping a pace count.", ref:"ln-pace-snow" },
-  { narrative:"The sign hits a plowed gravel road and disappears.", ref:"trk-sc-gravel" },
-  { narrative:"You close on the group. One runs, empty-handed, toward thicker cover.", ref:"uf-sc-runner" },
-  { narrative:"The others stop. One is shivering, clothes soaked from a stream crossing, and speaks only Spanish.",
-    type:"mc", deck:"spanish", feeds:["es-p64","es-w4"],
-    q:"Which two questions fit what you're seeing?",
-    choices:["« ¿Tiene frío? » and « ¿Se mojó? ¿Se cayó al agua? »","« ¿Adónde va? » and « ¿De dónde viene? »","« ¿Tiene armas? » and « No se mueva. »","« ¿Cómo se llama usted? » and « Gracias. »"],
-    answer:0, explain:"Cold and getting wet are the immediate hazards. Ask them first." },
-  { narrative:"Dispatch: 'Hold the group there, transport en route.' You understand and will comply.", ref:"rd-sc-wilco" },
-  ]},
-
-// ---------------------------------------------------------------- 3
-{ id:"fp-checkpoint", title:"Checkpoint Secondary",
-  situation:"You're working an interior immigration checkpoint. A minivan is referred to secondary after the driver gives inconsistent answers about the trip.",
-  steps:[
-  { narrative:"Before the referral, a car crested the hill, braked hard and turned into a roadside lot short of the checkpoint.", ref:"cl-sc-avoid" },
-  { narrative:"In secondary the driver declines a search of the cargo area.", ref:"cl-sc-checkpoint-search" },
-  { narrative:"Documents check out, and you've finished every immigration and traffic task. A K-9 is 15 minutes out.", ref:"cl-sc-dog" },
-  { narrative:"The front passenger's name returns a prior removal with no consent to reapply.", ref:"st-sc-found-in" },
-  { narrative:"The passenger speaks only Spanish. You confirm birthplace.",
-    type:"mc", deck:"spanish", feeds:["es-p22"],
-    q:"Ask where they were born.",
-    choices:["¿Dónde nació usted?","¿Dónde vive usted?","¿De dónde viene?","¿Adónde va?"],
-    answer:0, explain:"Preterite of nacer: « ¿Dónde nació usted? ». « ¿De dónde viene? » only asks where they're coming from." },
-  { narrative:"Records also show an aggravated-felony conviction before that removal.", ref:"st-1326b" },
-  { narrative:"The passenger is now under arrest and you want to ask about the reentry.",
-    type:"scenario", deck:"caselaw", feeds:["cl-miranda"],
-    setup:"The passenger is handcuffed in your vehicle. You want to ask when and how they came back in.",
-    q:"What has to happen first?",
-    choices:["Miranda warnings and a knowing, voluntary waiver","Nothing; immigration questions are exempt","Only a supervisor's approval","A warrant"],
-    answer:0, explain:"Custody plus interrogation: warn and get a valid waiver, or the statements can't be used at trial." },
-  ]},
-
-// ---------------------------------------------------------------- 4
-{ id:"fp-farm-field", title:"Farm Field Follow-Up",
-  situation:"A landowner reports people crossing a back field toward a barn. You follow tracks across private land a few miles from the boundary.",
-  steps:[
-  { narrative:"The tracks cross open fields past the farmhouse and toward the barn.", ref:"st-sc-land" },
-  { narrative:"Two people step out from behind the barn. You identify yourself in Spanish and order them to stop.",
-    type:"mc", deck:"spanish", feeds:["es-p1"],
-    q:"Your command?",
-    choices:["¡Alto! Patrulla Fronteriza.","¡Venga acá!","Buenos días.","¿Me entiende?"],
-    answer:0, explain:"« ¡Alto! » is the universal halt command, and it identifies you in the same breath." },
-  { narrative:"One keeps a hand in a pocket.",
-    type:"mc", deck:"spanish", feeds:["es-p6","es-p73"],
-    q:"Best next words?",
-    choices:["Muéstreme las manos.","Siéntese.","Firme aquí, por favor.","Gracias."],
-    answer:0, explain:"Hands first. Then « ¿Tiene algo en los bolsillos que me pueda lastimar? » before the pat-down." },
-  { narrative:"The second subject twists away as you reach for an arm. Nothing suggests a weapon.", ref:"uf-287-nondeadly" },
-  { narrative:"Both admit being unlawfully present. One has a bus ticket out of state for tonight. No warrant exists.", ref:"st-sc-arrest-interior" },
-  { narrative:"You make the arrest.", ref:"st-2878-c2iii" },
-  { narrative:"Tell them in Spanish that they're detained.",
-    type:"mc", deck:"spanish", feeds:["es-p80"],
-    q:"Which is correct?",
-    choices:["Usted está detenido.","Usted es detenido.","Usted hay detenido.","Usted tiene detenido."],
-    answer:0, explain:"ESTAR + past participle for the resulting state. « Detenida » for a woman." },
-  ]},
-
-// ---------------------------------------------------------------- 5
-{ id:"fp-port-phone", title:"Traveler's Phone",
-  situation:"You're assisting at a port of entry. A traveler arriving by land is in secondary. Answers about the trip don't line up, and the traveler speaks only Spanish.",
-  steps:[
-  { narrative:"Start with where the trip began.",
-    type:"mc", deck:"spanish", feeds:["es-p48"],
-    q:"Ask where the traveler is coming from.",
-    choices:["¿De dónde viene?","¿Adónde va?","¿Dónde vive usted?","¿Dónde nació usted?"],
-    answer:0, explain:"« ¿De dónde viene? » = Where are you coming from? « ¿Adónde va? » asks where they're headed." },
-  { narrative:"Tell the traveler why you're holding the paperwork.",
-    type:"mc", deck:"spanish", feeds:["es-p100"],
-    q:"Which phrase?",
-    choices:["Tengo que verificar sus documentos.","Hay que esperar.","Firme aquí, por favor.","Voy a revisarlo."],
-    answer:0, explain:"« Tengo que verificar sus documentos. » = I have to verify your documents. TENER QUE + infinitive." },
-  { narrative:"Before the phone, you want to search the traveler's bag for documents that would show inadmissibility.", ref:"st-1357-c" },
-  { narrative:"You want to scroll through the unlocked phone. There's no specific suspicion yet.", ref:"cl-sc-phone-border" },
-  { narrative:"A colleague suggests a full forensic extraction instead.",
-    type:"scenario", deck:"caselaw", feeds:["cl-alisigwe","cl-cotterman"],
-    setup:"Forensic extraction of the same phone, at the border, in the 2d Circuit.",
-    q:"Where does the law stand?",
-    choices:["Undecided in the 2d Circuit. The 9th Circuit (persuasive) requires reasonable suspicion, so have it articulated","Clearly allowed with no suspicion in the 2d Circuit","Always requires a warrant","Prohibited"],
-    answer:0, explain:"Alisigwe decided manual searches only. Cotterman (9th Cir.) is persuasive, not binding here." },
-  { narrative:"Days later, a different subject is arrested inland and their phone is seized.", ref:"cl-sc-phone-arrest" },
-  ]},
-
-// ---------------------------------------------------------------- 6
-{ id:"fp-night-pursuit", title:"Night Vehicle Flight",
-  situation:"After dark, a vehicle you've signaled to stop accelerates away on a winding rural road with oncoming traffic.",
-  steps:[
-  { narrative:"You call in the plate as you follow: K Z R.", ref:"rd-l-plate" },
-  { narrative:"The driver passes on blind curves and forces an oncoming car onto the shoulder.", ref:"uf-scott" },
-  { narrative:"The vehicle crashes into a ditch. The driver bails out and runs, unarmed as far as you can see.", ref:"uf-garner" },
-  { narrative:"A passenger climbs out holding a knife. He's shouting in Spanish.",
-    type:"mc", deck:"spanish", feeds:["es-p2"],
-    q:"Your command?",
-    choices:["No se mueva.","Venga acá.","Camine despacio hacia mí.","Buenas noches."],
-    answer:0, explain:"« No se mueva » = Don't move. Never call a man with a knife toward you." },
-  { narrative:"He keeps advancing on your partner, ignoring commands.", ref:"uf-sc-knife" },
-  { narrative:"Afterward, review will look at the whole encounter, including the chase.", ref:"uf-barnes" },
-  { narrative:"The passenger is injured.", ref:"uf-dhs-aid" },
-  { narrative:"Now you write it up.", ref:"uf-sc-report" },
-  ]},
-// ---------------------------------------------------------------- 7
-{ id:"fp-open-field", title:"Open Field, Locked Gate",
-  situation:"Before dawn you cut sign of two people crossing a posted, gated hayfield toward a farmstead. Snow on the ground, single digits.",
-  steps:[
-  { narrative:"The tracks go under a No Trespassing gate into the field, half a mile from the house.", ref:"cl-sc-open-field" },
-  { narrative:"They lead to a barn about 60 yards from the house, outside its fence.", ref:"cl-sc-barn" },
-  { narrative:"Your supervisor asks whether the farm rule in § 1357(e) applies out here.", ref:"st-1357-e" },
-  { narrative:"You step out of the truck to shoot an azimuth toward the barn.", ref:"ln-vehicle" },
-  { narrative:"Behind the barn you find one subject shaking, boots soaked. He speaks Spanish.",
-    type:"mc", deck:"spanish", feeds:["es-w1","es-w4"],
-    q:"Which two questions come first?",
-    choices:["« ¿Siente los dedos de los pies? » and « ¿Se mojó? »","« ¿Adónde va? » and « ¿Cuánto pagó? »","« ¿Qué hora es? » and « ¿Cómo se llama? »","« Firme aquí » and « Gracias »"],
-    answer:0, explain:"Feeling in the feet and whether he got wet go straight to cold exposure. Status questions can wait." },
-  { narrative:"Getting him to the unit: offer warmth in his language.",
-    type:"mc", deck:"spanish", feeds:["es-w5","es-w6"],
-    q:"Which phrase?",
-    choices:["Suba al vehículo; hay calefacción.","Espere aquí.","No se mueva.","Vacíe sus bolsillos."],
-    answer:0, explain:"« Suba al vehículo; hay calefacción. » = Get in, the heat's on. Pair it with « Aquí tiene una manta. »" },
-  { narrative:"The second subject is still out. You follow into dark, flat woods with no landmarks in sight.", ref:"ln-sc-fog" },
-  ]},
-
-// ---------------------------------------------------------------- 8
-{ id:"fp-papers", title:"Papers That Don't Add Up",
-  situation:"A vehicle stop on a lawful basis. The front passenger hands over a permanent resident card. The driver answers your Spanish questions about the trip.",
-  steps:[
-  { narrative:"The card's security features are wrong and records show no such card was issued.", ref:"st-sc-fake-card" },
-  { narrative:"The passenger then gives a false name and claims U.S. citizenship. Prints show otherwise.", ref:"st-sc-false-name" },
-  { narrative:"The driver gives a date of birth in Spanish: « Nací el cinco de marzo de mil novecientos noventa. »",
-    type:"mc", deck:"spanish", feeds:["es-n12","es-n7"],
-    q:"What date was given?",
-    choices:["March 5, 1990","May 3, 1990","March 5, 1980","March 15, 1970"],
-    answer:0, explain:"El cinco de marzo = 5 March. Mil novecientos noventa = 1990." },
-  { narrative:"You ask the driver, 'Can I search the car for anyone hiding or any IDs?' — 'Sure.' There's a locked hard case in the trunk.", ref:"cl-sc-consent-scope" },
-  { narrative:"The passenger is arrested and handcuffed in your unit.", ref:"cl-sc-gant" },
-  { narrative:"Before transport, the passenger says they're afraid to go back to their country.", ref:"st-sc-fear" },
-  ]},
-
-// ---------------------------------------------------------------- 9
-{ id:"fp-911", title:"The 911 Call",
-  situation:"Dispatch relays a 911 call: a specific pickup just ran the caller off the road. Plate, color and direction given. You spot it minutes later.",
-  steps:[
-  { narrative:"The pickup is driving normally when you find it.", ref:"cl-sc-911" },
-  { narrative:"Dispatch reads the plate number back with « FIFE » in it.", ref:"rd-n-mc" },
-  { narrative:"At the window the driver answers only in Spanish. You ask what time they left.",
-    type:"mc", deck:"spanish", feeds:["es-n13","es-n14"],
-    q:"The driver says « a las ocho de la noche ». When?",
-    choices:["8 a.m.","8 p.m.","At night, 8 hours ago","Eight days ago"],
-    answer:1, explain:"De la noche = in the evening or at night. 8 p.m." },
-  { narrative:"A few roadside questions later, the driver is handcuffed and in your unit.", ref:"cl-sc-custody" },
-  { narrative:"A passenger grabs a tire iron and swings it at you.", ref:"st-18-111-mc" },
-  { narrative:"Your report on the force you used to stop the swing.", ref:"uf-graham-order" },
-  ]},
-
-// ---------------------------------------------------------------- 10
-{ id:"fp-lost-hiker", title:"Overdue Hiker",
-  situation:"Dispatch relays a call: a hiker is overdue, last seen at a trailhead near the line. The temperature is dropping fast toward dark.",
-  steps:[
-  { narrative:"Before anyone heads in, you start the search estimate.", ref:"trk-first2" },
-  { narrative:"She left about four hours ago, moving about 2.5 km/h. Nobody knows which way.", ref:"trk-area-mc" },
-  { narrative:"Her family says she left about an hour ago.", ref:"trk-first2" },
-  { narrative:"A tracker finds her prints leaving the trail, heading downhill.", ref:"trk-sector-mc" },
-  { narrative:"You find her curled under a spruce, shivering. She answers only in Spanish.",
-    type:"mc", deck:"spanish", feeds:["es-p64"],
-    q:"Ask if she's cold.",
-    choices:["¿Tiene frío?","¿Tiene armas?","¿Tiene identificación?","¿Qué hora es?"],
-    answer:0, explain:"« ¿Tiene frío? » TENER idiom: literally 'Do you have cold?'" },
-  { narrative:"You check her hands.",
-    type:"mc", deck:"spanish", feeds:["es-w7","es-w2"],
-    q:"Which two questions?",
-    choices:["« ¿Siente las manos? » and « ¿Puede mover los dedos? »","« ¿Tiene armas? » and « Levante las manos. »","« ¿Adónde va? » and « ¿De dónde viene? »","« Muéstreme las manos. » and « No se mueva. »"],
-    answer:0, explain:"Can you feel your hands? Can you move your fingers? These check for cold injury. The others are control commands." },
-  { narrative:"Dispatch asks for your 10-20 to send medical.", ref:"rd-10-mc1" },
-  { narrative:"You walk her out on the reverse of the 250° azimuth you came in on.", ref:"ln-backaz-calc" },
-  ]},
-
-// ---------------------------------------------------------------- 11
-{ id:"fp-night-field", title:"Group in the Snow",
-  situation:"Near midnight, heavy snow falling. Fresh foot sign from the line crosses a hayfield toward a tree line. Your flashlight is your only light.",
-  steps:[
-  { narrative:"The prints are faint in the flashlight beam.", ref:"trk-sun" },
-  { narrative:"New snow is filling the prints, but old tire ruts at the field gate are catching fresh sign.", ref:"trk-snow" },
-  { narrative:"You need to know how many people you're following.", ref:"trk-count-mc" },
-  { narrative:"At the tree line you find them huddled together. They speak Spanish.",
-    type:"mc", deck:"spanish", feeds:["es-p51"],
-    q:"Ask how many people there are.",
-    choices:["¿Cuántas personas hay?","¿Cuánto pagó?","¿Cuántos años tiene usted?","¿Dónde están los demás?"],
-    answer:0, explain:"« ¿Cuántas personas hay? » Cuántas agrees with personas." },
-  { narrative:"You see small boots among the prints.",
-    type:"mc", deck:"spanish", feeds:["es-p52"],
-    q:"Ask whether there are children in the group.",
-    choices:["¿Hay niños en el grupo?","¿Hay más personas con usted?","¿Con quién viaja usted?","¿Está usted casado?"],
-    answer:0, explain:"« ¿Hay niños en el grupo? » = Are there children in the group?" },
-  { narrative:"One man sits down in the snow and refuses to get up. No threats, no weapon.", ref:"uf-sc-passive" },
-  { narrative:"Everyone is in the vehicles. You radio '10-15'.", ref:"rd-10-mc3" },
-  ]},
-
-// ---------------------------------------------------------------- 12
-{ id:"fp-citizen-claim", title:"Citizenship Claim",
-  situation:"On a lawful stop near the line, a passenger with no ID says he's a U.S. citizen. He answers only in Spanish.",
-  steps:[
-  { narrative:"You start by asking his citizenship in Spanish.",
-    type:"mc", deck:"spanish", feeds:["es-p20"],
-    q:"Which question?",
-    choices:["¿De qué país es usted ciudadano?","¿Dónde vive usted?","¿De dónde viene?","¿Habla usted inglés?"],
-    answer:0, explain:"« ¿De qué país es usted ciudadano? » = Of what country are you a citizen?" },
-  { narrative:"He says he's American. You keep questioning him about his right to be here.", ref:"st-1357-a1" },
-  { narrative:"Ask for identification.",
-    type:"mc", deck:"spanish", feeds:["es-p30"],
-    q:"Which question?",
-    choices:["¿Tiene identificación?","¿Tiene armas?","¿Dónde vive usted?","¿Cómo se llama usted?"],
-    answer:0, explain:"« ¿Tiene identificación? » = Do you have identification?" },
-  { narrative:"He has none. You ask dispatch to check his claim.",
-    type:"mc", deck:"radio", feeds:["rd-10-35"],
-    q:"Which 10-code is a false claim check?",
-    choices:["10-35","10-39","10-34","10-15"],
-    answer:0, explain:"10-35 = False Claim Check. 10-39 is a positive record check." },
-  { narrative:"Records show he's a foreign national who never naturalized.", ref:"st-sc-citizen-claim" },
-  { narrative:"He also wrote a false name on the form you gave him.", ref:"st-18-1001" },
-  { narrative:"He's now cuffed in your unit. Earlier you'd only asked roadside questions.", ref:"cl-berkemer" },
-  ]},
-
-// ---------------------------------------------------------------- 13
-{ id:"fp-pickup-load", title:"Loaded Pickup",
-  situation:"You stop a pickup with a heavy, tarped bed on a back road a few miles from the line. You have reasonable suspicion. The driver is a U.S. citizen.",
-  steps:[
-  { narrative:"When the driver opens the door you see a handgun and drug bundles on the floor.", ref:"st-sc-drugs" },
-  { narrative:"You now have probable cause the bed holds more contraband.", ref:"cl-carroll" },
-  { narrative:"Under the tarp, two people are hiding among the bundles. The driver was moving them inland.", ref:"st-1324-ii" },
-  { narrative:"One of them speaks only Spanish.",
-    type:"mc", deck:"spanish", feeds:["es-p44","es-p45"],
-    q:"Which two questions go after the smuggling arrangement?",
-    choices:["« ¿Quién lo ayudó a cruzar? » and « ¿Cuánto pagó? »","« ¿Tiene frío? » and « ¿Puede caminar? »","« ¿Qué hora es? » and « ¿Dónde vive usted? »","« Siéntese. » and « Espere aquí. »"],
-    answer:0, explain:"Who helped you cross? How much did you pay? Both go to the smuggling arrangement." },
-  { narrative:"You report the drugs seized.",
-    type:"mc", deck:"radio", feeds:["rd-10-46","rd-10-45"],
-    q:"Which code means apprehended narcotics?",
-    choices:["10-46","10-45","10-55","10-36"],
-    answer:0, explain:"10-46 = Apprehended Narcotics. 10-45 = Apprehended Illegal Aliens." },
-  { narrative:"The driver's phone lights up on the seat after the arrest.", ref:"cl-riley" },
-  ]},
-
-// ---------------------------------------------------------------- 14
-{ id:"fp-checkpoint-run", title:"Checkpoint Runner",
-  situation:"You're working an interior immigration checkpoint on a two-lane highway. Traffic is light.",
-  steps:[
-  { narrative:"A new agent asks how you can stop every car without suspicion.", ref:"cl-martinez-fuerte" },
-  { narrative:"A sedan's driver refuses to get out and starts the engine. You could step in front of the bumper.", ref:"uf-sc-veh-path" },
-  { narrative:"It swerves around the lane and speeds off. You follow and key up.",
-    type:"mc", deck:"radio", feeds:["rd-10-31"],
-    q:"Which code means engaging in pursuit?",
-    choices:["10-31","10-33","10-25","10-13"],
-    answer:0, explain:"10-31 = Engaging in Pursuit. 10-13 is en route, 10-33 dangerous subject." },
-  { narrative:"Your partner wants to shoot out the tires.", ref:"uf-veh-disable" },
-  { narrative:"You read the last digits of the plate: 4519.", ref:"rd-pr-digits-mc" },
-  { narrative:"Local and federal units chase it well over the speed limit before it stops.", ref:"st-sc-checkpoint-run" },
-  { narrative:"The driver jumps out and runs into the woods. You see nothing in his hands.", ref:"cl-sc-flee" },
-  ]},
-
-// ---------------------------------------------------------------- 15
-{ id:"fp-resisting", title:"Hands Behind Your Back",
-  situation:"You're arresting a man on a farm road. He's bigger than you, agitated, and speaks Spanish. Backup is ten minutes out.",
-  steps:[
-  { narrative:"Before going hands-on, you have a few seconds.", ref:"uf-dhs-warning" },
-  { narrative:"Tell him you're going to handcuff him for his safety and yours.",
-    type:"mc", deck:"spanish", feeds:["es-p81"],
-    q:"Which phrase?",
-    choices:["Voy a esposarlo por su seguridad y la mía.","Voy a revisarlo.","Usted está detenido.","Suba a la camioneta."],
-    answer:0, explain:"« Voy a esposarlo por su seguridad y la mía. » Revisar is to search him." },
-  { narrative:"He tenses and yanks his arm away.", ref:"uf-287-grounds" },
-  { narrative:"Pulling away from you during the arrest may itself be a federal crime.", ref:"st-18-111" },
-  { narrative:"Your partner arrives. The man is cuffed face-down, still struggling. Both of you press on his back and he says he can't breathe.", ref:"uf-sc-prone" },
-  { narrative:"Sitting up now, cuffed and not resisting, he curses at you.", ref:"uf-sc-cuffed" },
-  { narrative:"Your partner reaches for his neck to quiet him down.", ref:"uf-dhs-choke" },
-  { narrative:"Later, review applies the governing case on force during an arrest.", ref:"cl-graham" },
-  ]},
-
-// ---------------------------------------------------------------- 16
-{ id:"fp-rocks", title:"Rocks Over the Ditch",
-  situation:"At dusk you're on foot near the line checking sign along a drainage ditch. Voices on the far side, then a rock bangs off your truck.",
-  steps:[
-  { narrative:"Fist-sized rocks keep coming. Your truck and a concrete barrier are a few steps away.", ref:"uf-sc-rocks" },
-  { narrative:"Your partner draws and asks if he can fire.", ref:"uf-cbp-thrown" },
-  { narrative:"You need help now.", ref:"rd-10-mc2" },
-  { narrative:"Another agent suggests a shot into the air to scatter them.", ref:"uf-sc-warning-shot" },
-  { narrative:"A rock hits your partner in the head. He's bleeding.",
-    type:"mc", deck:"statutes", feeds:["st-18-111"],
-    q:"Assaulting an agent on duty and causing bodily injury falls under which § 111 tier?",
-    choices:["(b): deadly or dangerous weapon or bodily injury, up to 20 years","Simple assault, up to 1 year","Physical contact, up to 8 years","None; § 111 covers only firearms"],
-    answer:0, explain:"§ 111(b) covers a deadly or dangerous weapon, or bodily injury: up to 20 years." },
-  { narrative:"Two throwers are caught. One has a cut hand from the arrest.", ref:"uf-cbp-medical" },
-  ]},
-
-// ---------------------------------------------------------------- 17
-{ id:"fp-processing", title:"After the Arrest",
-  situation:"You made a warrantless arrest under § 1357(a)(2) of a woman who crossed between ports. Processing starts back at the station.",
-  steps:[
-  { narrative:"You'd like to do her examination yourself. Another qualified agent is in the next room.", ref:"st-2873-a" },
-  { narrative:"The clock is running on her custody decision.", ref:"st-2873-d" },
-  { narrative:"She also faces a criminal charge, so a judge has to weigh in.", ref:"cl-riverside" },
-  { narrative:"She speaks only Spanish. Tell her about consular access.",
-    type:"mc", deck:"spanish", feeds:["es-p87"],
-    q:"Which phrase?",
-    choices:["Tiene derecho a hablar con su consulado.","¿Entiende sus derechos?","Firme aquí, por favor.","Espere su turno."],
-    answer:0, explain:"« Tiene derecho a hablar con su consulado. » = You have the right to speak with your consulate." },
-  { narrative:"Time for prints.",
-    type:"mc", deck:"spanish", feeds:["es-p89"],
-    q:"Which phrase?",
-    choices:["Ponga su huella aquí.","Firme aquí, por favor.","Vacíe sus bolsillos.","Ponga las manos en la cabeza."],
-    answer:0, explain:"« Ponga su huella aquí. » Huella is a fingerprint, and also a footprint." },
-  { narrative:"She has no valid documents and says she's afraid to go back.", ref:"st-1225-b1" },
-  { narrative:"A colleague tells her she'll never see her kids again unless she waives and talks.", ref:"st-2878-c2vii" },
-  ]},
-
-// ---------------------------------------------------------------- 18
-{ id:"fp-interview", title:"The Interview",
-  situation:"A smuggling suspect is in custody at the station. You've read him his Miranda rights in Spanish and sit down to interview him.",
-  steps:[
-  { narrative:"First, confirm he understood the warnings.",
-    type:"mc", deck:"spanish", feeds:["es-p90"],
-    q:"Which question?",
-    choices:["¿Entiende sus derechos?","¿Me entiende?","¿Habla usted inglés?","¿Está usted bien?"],
-    answer:0, explain:"« ¿Entiende sus derechos? » asks about his rights specifically. « ¿Me entiende? » only asks if he follows you." },
-  { narrative:"He nods and starts talking, but never says he waives anything.", ref:"cl-berghuis" },
-  { narrative:"Forty minutes in, he says 'Maybe I should get a lawyer or something.'", ref:"cl-sc-lawyer-maybe" },
-  { narrative:"An hour later he says plainly, 'I want a lawyer.'", ref:"cl-edwards" },
-  { narrative:"The next morning a colleague wants to re-warn him and try again.", ref:"cl-sc-reapproach" },
-  { narrative:"The colleague says another office questions first and warns afterward.", ref:"cl-seibert" },
-  { narrative:"Defense later claims he was threatened into talking.", ref:"st-2878-c2vii" },
-  ]},
-
-// ---------------------------------------------------------------- 19
-{ id:"fp-abandoned-car", title:"Abandoned Car",
-  situation:"A car is nose-down in a ditch on a dirt road near the line, doors open, engine still warm. A K-9 team and a tracker are on the way.",
-  steps:[
-  { narrative:"You're first on scene.", ref:"trk-park" },
-  { narrative:"On the radio, another agent calls the occupants 'bailouts'.", ref:"rd-j-8" },
-  { narrative:"Two agents start walking around the car looking for footprints.", ref:"trk-contam" },
-  { narrative:"The K-9 handler arrives and wants to deploy right away.", ref:"trk-start" },
-  { narrative:"The sign line reaches a muddy ditch.", ref:"trk-tt-primary" },
-  { narrative:"In the mud there's one clear print.", ref:"trk-draw" },
-  { narrative:"The sign leads to a farmhouse. The owner has the group hidden in his garage.", ref:"st-1324-iii" },
-  ]},
-
-// ---------------------------------------------------------------- 20
-{ id:"fp-camp-scene", title:"Protect the Scene",
-  situation:"A hunter was assaulted at a remote camp. Another unit arrested a suspect a mile away. You're first at the camp, and investigators are hours out.",
-  steps:[
-  { narrative:"Before anyone else shows up, think about what will ruin the sign.", ref:"trk-contam-who" },
-  { narrative:"You need one way in and out. An obvious trail runs straight to the camp.", ref:"trk-entry-sc" },
-  { narrative:"The camp itself is taped off.", ref:"trk-outside" },
-  { narrative:"Legally, the phone's contents have to wait.", ref:"cl-riley" },
-  { narrative:"Dispatch asks for the victim's injuries and the suspect's name on the open channel.", ref:"rd-e-sensitive" },
-  ]},
-
-// ---------------------------------------------------------------- 21
-{ id:"fp-emergency-traffic", title:"Emergency Traffic",
-  situation:"Midshift, routine radio chatter. Then an agent's voice breaks in, breathing hard.",
-  steps:[
-  { narrative:"Another unit calls emergency traffic. You're miles away and not involved.", ref:"rd-e-emergency" },
-  { narrative:"Then you hear '10-99'.", ref:"rd-10-mc6" },
-  { narrative:"You key up to say you're responding and hear a squeal.", ref:"rd-e-sc-double" },
-  { narrative:"Dispatch asks you to send the subject's hard-to-spell surname.", ref:"rd-pr-spell" },
-  { narrative:"You arrive. The other agent is still striking the subject, who is cuffed and face-down.", ref:"uf-sc-intervene" },
-  { narrative:"Once it stops, the subject says his wrist hurts. You see no swelling or blood.", ref:"uf-sc-aid" },
-  { narrative:"He speaks Spanish. Tell him help is coming.",
-    type:"mc", deck:"spanish", feeds:["es-p71"],
-    q:"Which phrase?",
-    choices:["La ayuda viene en camino.","Voy a revisarlo.","Hay que esperar.","Vamos a la estación."],
-    answer:0, explain:"« La ayuda viene en camino. » = Help is on the way." },
-  { narrative:"After the incident, you know what you saw.", ref:"uf-cbp-report-improper" },
-  ]},
-
-// ---------------------------------------------------------------- 22
-{ id:"fp-camp-report", title:"Reported Camp",
-  situation:"A hunter reports people camped in the woods and gives a rough spot on a map. You head in on foot from the end of a logging road.",
-  steps:[
-  { narrative:"At the tailgate you spread the map out to match the ground.", ref:"ln-orient" },
-  { narrative:"The diagram in the margin shows the angle between the needle and map north.", ref:"ln-declination" },
-  { narrative:"Before taking a bearing, you check what's around you.", ref:"ln-c-metal" },
-  { narrative:"A wide beaver pond sits across your azimuth.", ref:"ln-detour" },
-  { narrative:"The hunter said the camp is in a dip between two hills.", ref:"ln-t-saddle" },
-  { narrative:"You find it empty, with grass pressed flat where people lay.", ref:"trk-nesting" },
-  { narrative:"You radio the time you found it: 1:15 p.m.", ref:"rd-pr-time" },
-  { narrative:"Sign leaving camp heads toward a road. Teams try to get ahead.", ref:"trk-leapfrog" },
-  ]},
-
-// ---------------------------------------------------------------- 23
-{ id:"fp-french-family", title:"Family at Dawn",
-  situation:"Before dawn in deep cold, you find a family at the edge of a field near the line: two adults, a young child, and a woman who looks pregnant. They speak Spanish.",
-  steps:[
-  { narrative:"First, find out if anyone is hurt.",
-    type:"mc", deck:"spanish", feeds:["es-p60"],
-    q:"Which question?",
-    choices:["¿Está usted herido?","¿Tiene armas?","¿Adónde va?","¿Cuánto pagó?"],
-    answer:0, explain:"« ¿Está usted herido? » = Are you hurt? ESTAR for conditions; « herida » for a woman." },
-  { narrative:"The mother is frightened. Tell her you're going to help.",
-    type:"mc", deck:"spanish", feeds:["es-p70"],
-    q:"Which phrase?",
-    choices:["Voy a ayudarle.","Voy a revisarlo.","Usted está detenido.","Hay que esperar."],
-    answer:0, explain:"« Voy a ayudarle. » = I am going to help you. IR A + infinitive." },
-  { narrative:"You check on the woman who looks pregnant.",
-    type:"mc", deck:"spanish", feeds:["es-p69"],
-    q:"Which question?",
-    choices:["¿Está embarazada?","¿Está usted herido?","¿Tiene frío?","¿Puede caminar?"],
-    answer:0, explain:"« ¿Está embarazada? » = Are you pregnant?" },
-  { narrative:"The child's lips are blue. Get them into the heat.",
-    type:"mc", deck:"spanish", feeds:["es-w6"],
-    q:"Which phrase?",
-    choices:["Suba al vehículo; hay calefacción.","Espere aquí.","Vamos a la estación.","No se mueva."],
-    answer:0, explain:"« Suba al vehículo; hay calefacción. » = Get in the vehicle; the heat's on." },
-  { narrative:"The father says their 8-year-old wandered off an hour ago. You find small prints, then lose them on hard ground.", ref:"trk-lost-stop" },
-  { narrative:"None of them have documents. The father says they're afraid to go back.", ref:"st-sc-fear" },
-  { narrative:"You start transporting the mother and the young child.",
-    type:"mc", deck:"radio", feeds:["rd-10-97"],
-    q:"Which code?",
-    choices:["10-97","10-98","10-96","10-16"],
-    answer:0, explain:"10-97 = Begin Transport of Juvenile/Female. 10-98 ends it." },
-  ]},
-
-// ---------------------------------------------------------------- 24
-{ id:"fp-customs-goods", title:"Goods in the Van",
-  situation:"On roving patrol near the line, you stop a minivan riding low on reasonable suspicion. The driver answers only in Spanish.",
-  steps:[
-  { narrative:"Start with where the trip began.",
-    type:"mc", deck:"spanish", feeds:["es-p48"],
-    q:"Ask where the driver is coming from.",
-    choices:["¿De dónde viene?","¿Adónde va?","¿Dónde vive usted?","¿Con quién viaja usted?"],
-    answer:0, explain:"« ¿De dónde viene? » = Where are you coming from? « ¿Adónde va? » asks where he's headed." },
-  { narrative:"You suspect the van carries merchandise brought in contrary to law.", ref:"st-482" },
-  { narrative:"Under a false floor are cartons of undeclared goods. The driver admits bringing them across between ports.", ref:"st-sc-goods-vehicle" },
-  { narrative:"And the cartons themselves?", ref:"st-1595a" },
-  { narrative:"The criminal charge for bringing them in.", ref:"st-18-545" },
-  { narrative:"Asked about anything else in the van, the driver says « Nada. »",
-    type:"mc", deck:"spanish", feeds:["es-v161"],
-    q:"What did he tell you?",
-    choices:["Nothing","Everything","No one","Not much"],
-    answer:0, explain:"« Nada » = nothing. « Todo » is everything; « nadie » is no one." },
-  { narrative:"You read the plate letters Q J V over the air.",
-    type:"mc", deck:"radio", feeds:["rd-l-q","rd-l-j","rd-l-v"],
-    q:"How do you send them?",
-    choices:["QUEBEC JULIETT VICTOR","QUEEN JULIET VICTOR","QUEBEC JOHNNY VICTOR","KILO JULIETT VICTOR"],
-    answer:0, explain:"Q = QUEBEC, J = JULIETT, V = VICTOR." },
-  ]},
-
-// ---------------------------------------------------------------- 25
-{ id:"fp-consent-search", title:"Asking to Search",
-  situation:"Daytime on a two-lane highway near the line. You stop a car for a burned-out headlight. You suspect more but can't articulate it yet.",
-  steps:[
-  { narrative:"Is the headlight a valid reason to stop the car, given what you really suspect?", ref:"cl-sc-pretext" },
-  { narrative:"You're alone. You advise dispatch of the stop.", ref:"rd-10-mc4" },
-  { narrative:"The driver speaks only Spanish. Tell him you need to check his papers.",
-    type:"mc", deck:"spanish", feeds:["es-p100"],
-    q:"Which phrase?",
-    choices:["Tengo que verificar sus documentos.","Hay que esperar.","Firme aquí, por favor.","Voy a revisarlo."],
-    answer:0, explain:"« Tengo que verificar sus documentos. » = I have to verify your documents. « Voy a revisarlo » means you're about to search him." },
-  { narrative:"Ask where he's headed.",
-    type:"mc", deck:"spanish", feeds:["es-p47"],
-    q:"Which question?",
-    choices:["¿Adónde va?","¿De dónde viene?","¿Dónde vive usted?","¿Con quién viaja usted?"],
-    answer:0, explain:"« ¿Adónde va? » for motion; « ¿Dónde? » for location." },
-  { narrative:"You ask to search and he agrees. You never told him he could refuse.", ref:"cl-schneckloth" },
-  { narrative:"You'd asked to search for drugs. A closed paper bag sits on the floor.", ref:"cl-jimeno" },
-  { narrative:"Suppose he'd refused instead, and you'd finished the warning. You want to hold him for a dog.", ref:"cl-rodriguez" },
-  ]},
-
-// ---------------------------------------------------------------- 26
-{ id:"fp-pursuit-end", title:"Calling It Off",
-  situation:"Late evening. A pickup you believe is carrying people who just crossed fails to yield and heads toward a small town.",
-  steps:[
-  { narrative:"Dispatch logs it with BP jargon.", ref:"rd-j-17" },
-  { narrative:"It speeds into the town center, running lights, with pedestrians around.", ref:"uf-sc-pursuit" },
-  { narrative:"Your partner wants to ram it to end the chase.", ref:"cl-scott" },
-  { narrative:"You terminate. Later a deputy's roadblock stops it: the driver crashes into it.", ref:"uf-veh-brower" },
-  { narrative:"Earlier in the chase, another officer shot the driver. He was hit but kept going.", ref:"uf-torres" },
-  { narrative:"That officer is sued and claims qualified immunity.", ref:"cl-mullenix" },
-  { narrative:"Your trainee signed off the pursuit traffic with 'over and out'.", ref:"rd-p-overout" },
-  ]},
-
-// ---------------------------------------------------------------- 27
-{ id:"fp-passenger-bolts", title:"Passenger Bolts",
-  situation:"A lawful stop on a rural road at night. As you walk up, the rear passenger door flies open.",
-  steps:[
-  { narrative:"The passenger starts to run. Shout in Spanish.",
-    type:"mc", deck:"spanish", feeds:["es-p3"],
-    q:"Your command?",
-    choices:["No corra.","Venga acá.","Siéntese.","Cálmese."],
-    answer:0, explain:"« No corra » = Don't run." },
-  { narrative:"Defense will later ask whether the passenger was even seized by your stop.", ref:"cl-brendlin" },
-  { narrative:"He keeps running toward the woods. You see no weapon.", ref:"uf-cbp-escape" },
-  { narrative:"You grab his arm, he twists free and gets away.", ref:"uf-sc-seizure" },
-  { narrative:"The front passenger starts to get out too.", ref:"cl-wilson" },
-  { narrative:"A tracker arrives to find where the runner left the road.", ref:"trk-perimeter" },
-  { narrative:"You catch up with him at a stream bank.",
-    type:"mc", deck:"spanish", feeds:["es-p11"],
-    q:"Tell him to get on his knees.",
-    choices:["Póngase de rodillas.","Levántese.","Dese la vuelta.","Párese allí."],
-    answer:0, explain:"« Póngase de rodillas. » Levántese is stand up." },
-  ]},
-
-// ---------------------------------------------------------------- 28
-{ id:"fp-stream-track", title:"Lost at the Stream",
-  situation:"Midmorning, a light dusting of snow. You've followed one subject's sign for two kilometers through hardwoods. It runs straight into a shallow stream.",
-  steps:[
-  { narrative:"At the water's edge the prints stop.", ref:"trk-water" },
-  { narrative:"Nothing on the far bank where you expected it.", ref:"trk-lost-stop" },
-  { narrative:"Then you go back.", ref:"trk-lost-back-mc" },
-  { narrative:"You start circling for the exit.", ref:"trk-perp" },
-  { narrative:"A print turns up downstream on the far bank.", ref:"trk-lost-confirm" },
-  { narrative:"No landmarks in sight. You've held an azimuth and a pace count since the stream.", ref:"ln-dead-reckoning" },
-  { narrative:"Down in the valley you lose radio contact but keep working.",
-    type:"mc", deck:"radio", feeds:["rd-10-91"],
-    q:"Which code?",
-    choices:["10-91","10-92","10-7","10-8"],
-    answer:0, explain:"10-91 = Out of Radio Contact, Still in Service. 10-92 when you're back." },
-  ]},
-
-// ---------------------------------------------------------------- 29
-{ id:"fp-lawsuit", title:"The Lawsuit",
-  situation:"Months after a takedown on a landowner's property, you're served with papers. He's suing you personally for damages.",
-  steps:[
-  { narrative:"His claim is excessive force under the Fourth Amendment.", ref:"cl-sc-bivens" },
-  { narrative:"Your lawyer says immunity would be raised anyway.", ref:"uf-pearson" },
-  { narrative:"What test decides whether you knew you were crossing a line?", ref:"cl-harlow" },
-  { narrative:"He argues your entry onto his land was unlawful, so any force afterward was excessive.", ref:"uf-mendez" },
-  { narrative:"You'd entered his woods 10 miles from the line, nowhere near the house.", ref:"st-1357-a3" },
-  { narrative:"He adds that you never read him Miranda warnings.", ref:"cl-vega" },
-  { narrative:"Whose view will the court use to judge the force?", ref:"uf-graham-perspective" },
-  ]},
-
-// ---------------------------------------------------------------- 30
-{ id:"fp-bus-check", title:"Bus Check",
-  situation:"You're doing a transportation check on an intercity bus stopped at a terminal near the line.",
-  steps:[
-  { narrative:"You walk the aisle asking where people are headed. You don't block the aisle or hold anyone's papers.", ref:"cl-sc-bus" },
-  { narrative:"A rider asks if your citizenship questions mean he's under arrest.", ref:"cl-delgado" },
-  { narrative:"A rider speaks only Spanish.",
-    type:"mc", deck:"spanish", feeds:["es-p28"],
-    q:"Ask whether he has documents to be here legally.",
-    choices:["¿Tiene documentos para estar legalmente en los Estados Unidos?","¿Tiene identificación?","¿Dónde vive usted?","¿Adónde va?"],
-    answer:0, explain:"Identification isn't the same as status. Ask about documents to be here legally." },
-  { narrative:"He hands over a resident card that he knows is counterfeit.", ref:"st-18-1546" },
-  { narrative:"A lawful permanent resident a few rows back left his card at home.", ref:"st-1304e" },
-  { narrative:"Another rider admits crossing illegally and holds a ticket out of state tonight.", ref:"st-1357-a2" },
-  { narrative:"A record check on one rider comes back with a hit.", ref:"rd-10-mc5" },
-  ]},
-
-// ---------------------------------------------------------------- 31
-{ id:"fp-old-order", title:"The Old Order",
-  situation:"An adult is apprehended shortly after crossing between ports. He answers only in Spanish. Nothing about him stands out until the prints come back.",
-  steps:[
-  { narrative:"Before anything else, you want to know when he crossed.",
-    type:"mc", deck:"spanish", feeds:["es-p41"],
-    q:"Ask when he crossed the border.",
-    choices:["¿Cuándo cruzó la frontera?","¿Dónde cruzó?","¿Quién lo ayudó a cruzar?","¿Adónde va?"],
-    answer:0, explain:"« ¿Cuándo cruzó la frontera? » is when. Where and who helped are different questions." },
-  { narrative:"Prints match a man removed under a final order three years ago. He admits crossing last week and says nothing about fear.", ref:"pr-sc-reinstate" },
-  { narrative:"He insists the old record is someone else's.", ref:"pr-ri-identity" },
-  { narrative:"The case may also go for prosecution. What crime fits a removed alien found here again?", ref:"st-1326a" },
-  { narrative:"Put the reinstatement steps in order before you start the paperwork.", ref:"pr-ri-sequence" },
-  { narrative:"After the I-871 is served, he says he's afraid to go back.", ref:"pr-sc-reinstate-fear" },
-  { narrative:"Your trainee asks if that means a credible fear referral.", ref:"pr-ri-cf-vs-rf" },
-  ]},
-
-// ---------------------------------------------------------------- 32
-{ id:"fp-no-papers", title:"No Papers",
-  situation:"An adult with no documents is encountered and is amenable to expedited removal. No prior orders come back.",
-  steps:[
-  { narrative:"Start with citizenship.",
-    type:"mc", deck:"spanish", feeds:["es-p20"],
-    q:"Ask what country she is a citizen of.",
-    choices:["¿De qué país es usted ciudadana?","¿Dónde vive usted?","¿Cómo se llama usted?","¿Adónde va?"],
-    answer:0, explain:"Citizenship uses ser: « ¿De qué país es usted ciudadano/a? »." },
-  { narrative:"Which statute authorizes removal without a hearing here?", ref:"st-1225-b1" },
-  { narrative:"Your trainee wants to add a criminal-grounds charge to the I-860.", ref:"pr-er-charges" },
-  { narrative:"Lay out the record in order.", ref:"pr-er-sequence" },
-  { narrative:"Halfway through the I-867B she says she's afraid of being harmed if sent back.", ref:"pr-sc-er-fear" },
-  { narrative:"She's referred. What written disclosure goes with the referral?", ref:"pr-er-m444" },
-  { narrative:"Weeks later the asylum officer finds no credible fear, and she won't mark a box on the I-869.", ref:"pr-er-i869-i863" },
-  ]},
-
-// ---------------------------------------------------------------- 33
-{ id:"fp-claims", title:"Claims of Status",
-  situation:"Two adults in the same group are being processed for expedited removal. Each makes a claim that could change the paperwork.",
-  steps:[
-  { narrative:"First, get the man's full name for the record.",
-    type:"mc", deck:"spanish", feeds:["es-p24"],
-    q:"Ask his full name.",
-    choices:["¿Cuál es su nombre completo?","¿Cuál es su apellido?","¿De qué país es usted ciudadano?","¿Cuándo cruzó la frontera?"],
-    answer:0, explain:"« ¿Cuál es su nombre completo? » is full name. Apellido is only the last name." },
-  { narrative:"He says he's a lawful permanent resident. You verify it, and DHS will pursue removal.", ref:"pr-sc-status-verified" },
-  { narrative:"The woman swears she's a U.S. citizen. You can't verify it, and an ER order is entered.", ref:"pr-sc-claimed-unverified" },
-  { narrative:"Records later show she never naturalized.", ref:"st-sc-citizen-claim" },
-  { narrative:"Your narrative of both encounters goes on one form that will follow each case.", ref:"pr-cf-i213" },
-  ]},
+ {
+  "id": "fp-roving-dusk",
+  "title": "Roving Stop at Dusk",
+  "situation": "Late afternoon on a rural two-lane road a few miles from the line. An overloaded sedan with rear windows covered passes you, slows sharply, and the driver avoids eye contact.",
+  "steps": [
+   {
+    "narrative": "You want to stop it. A trainee riding with you says the passengers 'look foreign'.",
+    "type": "scenario",
+    "deck": "caselaw",
+    "feeds": [
+     "cl-brignoni",
+     "cl-sc-roving"
+    ],
+    "setup": "Your factors: riding heavy, covered windows, abrupt slowing, avoiding eye contact, a road used to bypass the port. The trainee adds the occupants' appearance.",
+    "q": "What is the legal basis for the stop, and how should appearance figure?",
+    "choices": [
+     "Reasonable suspicion from the articulable factors; appearance alone can never carry it",
+     "No basis needed within 100 air miles",
+     "Probable cause is required for any roving stop",
+     "Appearance is enough near the border"
+    ],
+    "answer": 0,
+    "explain": "Brignoni-Ponce: specific articulable facts amounting to reasonable suspicion. Apparent ancestry can be one factor, never the whole basis."
+   },
+   {
+    "narrative": "Defense will later argue each factor has an innocent explanation.",
+    "ref": "cl-sc-factors"
+   },
+   {
+    "narrative": "A rear passenger keeps reaching under a jacket and won't show his hands.",
+    "ref": "cl-sc-passenger"
+   },
+   {
+    "narrative": "Four occupants admit entering illegally. The driver says he was 'just giving rides'.",
+    "ref": "st-sc-driver"
+   },
+   {
+    "narrative": "Back at the station, one of the four tells you the driver didn't know they'd crossed illegally. He's set to be removed tonight.",
+    "ref": "cc-sc-witness"
+   }
+  ]
+ },
+ {
+  "id": "fp-checkpoint",
+  "title": "Checkpoint Secondary",
+  "situation": "You're working an interior immigration checkpoint. A minivan is referred to secondary after the driver gives inconsistent answers about the trip.",
+  "steps": [
+   {
+    "narrative": "Before the referral, a car crested the hill, braked hard and turned into a roadside lot short of the checkpoint.",
+    "ref": "cl-sc-avoid"
+   },
+   {
+    "narrative": "In secondary the driver declines a search of the cargo area.",
+    "ref": "cl-sc-checkpoint-search"
+   },
+   {
+    "narrative": "Documents check out, and you've finished every immigration and traffic task. A K-9 is 15 minutes out.",
+    "ref": "cl-sc-dog"
+   },
+   {
+    "narrative": "The front passenger's name returns a prior removal with no consent to reapply.",
+    "ref": "st-sc-found-in"
+   },
+   {
+    "narrative": "Records also show an aggravated-felony conviction before that removal.",
+    "ref": "st-1326b"
+   },
+   {
+    "narrative": "The passenger is now under arrest and you want to ask about the reentry.",
+    "type": "scenario",
+    "deck": "caselaw",
+    "feeds": [
+     "cl-miranda"
+    ],
+    "setup": "The passenger is handcuffed in your vehicle. You want to ask when and how they came back in.",
+    "q": "What has to happen first?",
+    "choices": [
+     "Miranda warnings and a knowing, voluntary waiver",
+     "Nothing; immigration questions are exempt",
+     "Only a supervisor's approval",
+     "A warrant"
+    ],
+    "answer": 0,
+    "explain": "Custody plus interrogation: warn and get a valid waiver, or the statements can't be used at trial."
+   }
+  ]
+ },
+ {
+  "id": "fp-farm-field",
+  "title": "Farm Field Follow-Up",
+  "situation": "A landowner reports people crossing a back field toward a barn. You follow tracks across private land a few miles from the boundary.",
+  "steps": [
+   {
+    "narrative": "The tracks cross open fields past the farmhouse and toward the barn.",
+    "ref": "st-sc-land"
+   },
+   {
+    "narrative": "Two people step out from behind the barn. One twists away as you reach for an arm. Nothing suggests a weapon.",
+    "ref": "uf-287-nondeadly"
+   },
+   {
+    "narrative": "Both admit being unlawfully present. One has a bus ticket out of state for tonight. No warrant exists.",
+    "ref": "st-sc-arrest-interior"
+   },
+   {
+    "narrative": "You make the arrest.",
+    "ref": "st-2878-c2iii"
+   }
+  ]
+ },
+ {
+  "id": "fp-port-phone",
+  "title": "Traveler's Phone",
+  "situation": "You're assisting at a port of entry. A traveler arriving by land is in secondary. Answers about the trip don't line up.",
+  "steps": [
+   {
+    "narrative": "Before the phone, you want to search the traveler's bag for documents that would show inadmissibility.",
+    "ref": "st-1357-c"
+   },
+   {
+    "narrative": "You want to scroll through the unlocked phone. There's no specific suspicion yet.",
+    "ref": "cl-sc-phone-border"
+   },
+   {
+    "narrative": "A colleague suggests a full forensic extraction instead.",
+    "type": "scenario",
+    "deck": "caselaw",
+    "feeds": [
+     "cl-alisigwe",
+     "cl-cotterman"
+    ],
+    "setup": "Forensic extraction of the same phone, at the border, in the 2d Circuit.",
+    "q": "Where does the law stand?",
+    "choices": [
+     "Undecided in the 2d Circuit. The 9th Circuit (persuasive) requires reasonable suspicion, so have it articulated",
+     "Clearly allowed with no suspicion in the 2d Circuit",
+     "Always requires a warrant",
+     "Prohibited"
+    ],
+    "answer": 0,
+    "explain": "Alisigwe decided manual searches only. Cotterman (9th Cir.) is persuasive, not binding here. Either way, CBP policy (Directive 3340-049B, Jan. 2026) requires supervisor approval and reasonable suspicion for an advanced search, unless there's a national security concern. Check the current directive first."
+   },
+   {
+    "narrative": "Days later, a different subject is arrested inland and their phone is seized.",
+    "ref": "cl-sc-phone-arrest"
+   }
+  ]
+ },
+ {
+  "id": "fp-night-pursuit",
+  "title": "Night Vehicle Flight",
+  "situation": "After dark, a vehicle you've signaled to stop accelerates away on a winding rural road with oncoming traffic.",
+  "steps": [
+   {
+    "narrative": "The driver passes on blind curves and forces an oncoming car onto the shoulder.",
+    "ref": "uf-scott"
+   },
+   {
+    "narrative": "The vehicle crashes into a ditch. The driver bails out and runs, unarmed as far as you can see.",
+    "ref": "uf-garner"
+   },
+   {
+    "narrative": "A passenger climbs out holding a knife. He keeps advancing on your partner, ignoring commands.",
+    "ref": "uf-sc-knife"
+   },
+   {
+    "narrative": "Afterward, review will look at the whole encounter, including the chase.",
+    "ref": "uf-barnes"
+   },
+   {
+    "narrative": "The passenger is injured.",
+    "ref": "uf-dhs-aid"
+   },
+   {
+    "narrative": "Now you write it up.",
+    "ref": "uf-sc-report"
+   }
+  ]
+ },
+ {
+  "id": "fp-open-field",
+  "title": "Open Field, Locked Gate",
+  "situation": "Before dawn you cut sign of two people crossing a posted, gated hayfield toward a farmstead. Snow on the ground, single digits.",
+  "steps": [
+   {
+    "narrative": "The tracks go under a No Trespassing gate into the field, half a mile from the house.",
+    "ref": "cl-sc-open-field"
+   },
+   {
+    "narrative": "They lead to a barn about 60 yards from the house, outside its fence.",
+    "ref": "cl-sc-barn"
+   },
+   {
+    "narrative": "Your supervisor asks whether the farm rule in § 1357(e) applies out here.",
+    "ref": "st-1357-e"
+   },
+   {
+    "narrative": "Behind the barn you find both people. One is shaking, boots soaked. You get him out of the cold, start warming him and call for medical help. Later he's cleared and headed for a hold room.",
+    "ref": "cc-medical-ask"
+   }
+  ]
+ },
+ {
+  "id": "fp-papers",
+  "title": "Papers That Don't Add Up",
+  "situation": "A vehicle stop on a lawful basis. The front passenger hands over a permanent resident card. The driver is cooperative and answers your questions about the trip.",
+  "steps": [
+   {
+    "narrative": "The card's security features are wrong and records show no such card was issued.",
+    "ref": "st-sc-fake-card"
+   },
+   {
+    "narrative": "The passenger then gives a false name and claims U.S. citizenship. Prints show otherwise.",
+    "ref": "st-sc-false-name"
+   },
+   {
+    "narrative": "You ask the driver, 'Can I search the car for anyone hiding or any IDs?' — 'Sure.' There's a locked hard case in the trunk.",
+    "ref": "cl-sc-consent-scope"
+   },
+   {
+    "narrative": "The passenger is arrested and handcuffed in your unit.",
+    "ref": "cl-sc-gant"
+   },
+   {
+    "narrative": "Before transport, the passenger says they're afraid to go back to their country.",
+    "ref": "st-sc-fear"
+   }
+  ]
+ },
+ {
+  "id": "fp-911",
+  "title": "The 911 Call",
+  "situation": "Dispatch relays a 911 call: a specific pickup just ran the caller off the road. Plate, color and direction given. You spot it minutes later.",
+  "steps": [
+   {
+    "narrative": "The pickup is driving normally when you find it.",
+    "ref": "cl-sc-911"
+   },
+   {
+    "narrative": "A few roadside questions later, the driver is handcuffed and in your unit.",
+    "ref": "cl-sc-custody"
+   },
+   {
+    "narrative": "A passenger grabs a tire iron and swings it at you.",
+    "ref": "st-18-111-mc"
+   },
+   {
+    "narrative": "Your report on the force you used to stop the swing.",
+    "ref": "uf-graham-order"
+   }
+  ]
+ },
+ {
+  "id": "fp-lost-hiker",
+  "title": "Overdue Hiker",
+  "situation": "Dispatch relays a call: a hiker is overdue, last seen at a trailhead near the line. The temperature is dropping fast toward dark.",
+  "steps": [
+   {
+    "narrative": "Before anyone heads in, you start the search estimate.",
+    "ref": "trk-first2"
+   },
+   {
+    "narrative": "She left about four hours ago, moving about 2.5 km/h. Nobody knows which way.",
+    "ref": "trk-area-mc"
+   },
+   {
+    "narrative": "At the trailhead, people are already milling around her car.",
+    "ref": "trk-start"
+   },
+   {
+    "narrative": "A tracker finds her prints leaving the trail, heading downhill.",
+    "ref": "trk-sector-mc"
+   }
+  ]
+ },
+ {
+  "id": "fp-night-field",
+  "title": "Group in the Snow",
+  "situation": "Near midnight, heavy snow falling. Fresh foot sign from the line crosses a hayfield toward a tree line. Your flashlight is your only light.",
+  "steps": [
+   {
+    "narrative": "The prints are faint in the flashlight beam.",
+    "ref": "trk-sun"
+   },
+   {
+    "narrative": "New snow is filling the prints, but old tire ruts at the field gate are catching fresh sign.",
+    "ref": "trk-snow"
+   },
+   {
+    "narrative": "You need to know how many people you're following.",
+    "ref": "trk-count-mc"
+   },
+   {
+    "narrative": "At the tree line you catch up with the group. One man sits down in the snow and refuses to get up. No threats, no weapon.",
+    "ref": "uf-sc-passive"
+   },
+   {
+    "narrative": "A 10-year-old girl is with them. The woman holding her hand says she's her aunt.",
+    "ref": "cc-sc-aunt"
+   }
+  ]
+ },
+ {
+  "id": "fp-citizen-claim",
+  "title": "Citizenship Claim",
+  "situation": "On a lawful stop near the line, a passenger with no ID says he's a U.S. citizen. His answers about where he was born keep changing.",
+  "steps": [
+   {
+    "narrative": "He says he's American. You keep questioning him about his right to be here.",
+    "ref": "st-1357-a1"
+   },
+   {
+    "narrative": "Records and his own later statement show he was born abroad, has no citizenship through a parent and never naturalized.",
+    "ref": "st-sc-citizen-claim"
+   },
+   {
+    "narrative": "He also wrote a false name on the form you gave him.",
+    "ref": "st-18-1001"
+   },
+   {
+    "narrative": "He's now cuffed in your unit. Earlier you'd only asked roadside questions.",
+    "ref": "cl-berkemer"
+   }
+  ]
+ },
+ {
+  "id": "fp-pickup-load",
+  "title": "Loaded Pickup",
+  "situation": "You stop a pickup with a heavy, tarped bed on a back road a few miles from the line. You have reasonable suspicion. The driver is a U.S. citizen.",
+  "steps": [
+   {
+    "narrative": "When the driver opens the door you see a handgun and drug bundles on the floor.",
+    "ref": "st-sc-drugs"
+   },
+   {
+    "narrative": "You now have probable cause the bed holds more contraband.",
+    "ref": "cl-carroll"
+   },
+   {
+    "narrative": "Under the tarp, two people are hiding among the bundles. The driver was moving them inland.",
+    "ref": "st-1324-ii"
+   },
+   {
+    "narrative": "The driver's phone lights up on the seat after the arrest.",
+    "ref": "cl-riley"
+   }
+  ]
+ },
+ {
+  "id": "fp-checkpoint-run",
+  "title": "Checkpoint Runner",
+  "situation": "You're working an interior immigration checkpoint on a two-lane highway. Traffic is light.",
+  "steps": [
+   {
+    "narrative": "A new agent asks how you can stop every car without suspicion.",
+    "ref": "cl-martinez-fuerte"
+   },
+   {
+    "narrative": "A sedan's driver refuses to get out and starts the engine. You could step in front of the bumper.",
+    "ref": "uf-sc-veh-path"
+   },
+   {
+    "narrative": "It swerves around the lane and speeds off. Your partner wants to shoot out the tires.",
+    "ref": "uf-veh-disable"
+   },
+   {
+    "narrative": "Local and federal units chase it well over the speed limit before it stops.",
+    "ref": "st-sc-checkpoint-run"
+   },
+   {
+    "narrative": "The driver jumps out and runs into the woods. You see nothing in his hands.",
+    "ref": "cl-sc-flee"
+   }
+  ]
+ },
+ {
+  "id": "fp-resisting",
+  "title": "Hands Behind Your Back",
+  "situation": "You're arresting a man on a farm road. He's bigger than you and agitated. Backup is ten minutes out.",
+  "steps": [
+   {
+    "narrative": "Before going hands-on, you have a few seconds.",
+    "ref": "uf-dhs-warning"
+   },
+   {
+    "narrative": "He tenses and yanks his arm away.",
+    "ref": "uf-287-grounds"
+   },
+   {
+    "narrative": "Then he throws an elbow at your head. That goes past pulling away, and it may be a federal crime.",
+    "ref": "st-18-111"
+   },
+   {
+    "narrative": "Your partner arrives. The man is cuffed face-down, still struggling. Both of you press on his back and he says he can't breathe.",
+    "ref": "uf-sc-prone"
+   },
+   {
+    "narrative": "Sitting up now, cuffed and not resisting, he curses at you.",
+    "ref": "uf-sc-cuffed"
+   },
+   {
+    "narrative": "Your partner reaches for his neck to quiet him down.",
+    "ref": "uf-dhs-choke"
+   },
+   {
+    "narrative": "Later, review applies the governing case on force during an arrest.",
+    "ref": "cl-graham"
+   }
+  ]
+ },
+ {
+  "id": "fp-rocks",
+  "title": "Rocks Over the Ditch",
+  "situation": "At dusk you're on foot near the line checking sign along a drainage ditch. Voices on the far side, then a rock bangs off your truck.",
+  "steps": [
+   {
+    "narrative": "Fist-sized rocks keep coming. Your truck and a concrete barrier are a few steps away.",
+    "ref": "uf-sc-rocks"
+   },
+   {
+    "narrative": "Your partner draws and asks if he can fire.",
+    "ref": "uf-cbp-thrown"
+   },
+   {
+    "narrative": "Another agent suggests a shot into the air to scatter them.",
+    "ref": "uf-sc-warning-shot"
+   },
+   {
+    "narrative": "A rock hits your partner in the head. He's bleeding.",
+    "type": "mc",
+    "deck": "statutes",
+    "feeds": [
+     "st-18-111"
+    ],
+    "q": "Assaulting an agent on duty and causing bodily injury falls under which § 111 tier?",
+    "choices": [
+     "(b): deadly or dangerous weapon or bodily injury, up to 20 years",
+     "Simple assault, up to 1 year",
+     "Physical contact, up to 8 years",
+     "None; § 111 covers only firearms"
+    ],
+    "answer": 0,
+    "explain": "§ 111(b) covers a deadly or dangerous weapon, or bodily injury: up to 20 years."
+   },
+   {
+    "narrative": "Two throwers are caught. One has a cut hand from the arrest.",
+    "ref": "uf-cbp-medical"
+   }
+  ]
+ },
+ {
+  "id": "fp-processing",
+  "title": "After the Arrest",
+  "situation": "You made a warrantless arrest under § 1357(a)(2) of a woman who crossed between ports. Processing starts back at the station.",
+  "steps": [
+   {
+    "narrative": "You'd like to do her examination yourself. Another qualified agent is in the next room.",
+    "ref": "st-2873-a"
+   },
+   {
+    "narrative": "The clock is running on her custody decision.",
+    "ref": "st-2873-d"
+   },
+   {
+    "narrative": "She also faces a criminal charge, so a judge has to weigh in.",
+    "ref": "cl-riverside"
+   },
+   {
+    "narrative": "She's from a country on the mandatory notification list.",
+    "ref": "cc-consular-list"
+   },
+   {
+    "narrative": "She has no valid documents and says she's afraid to go back.",
+    "ref": "st-1225-b1"
+   },
+   {
+    "narrative": "A colleague tells her she'll never see her kids again unless she waives and talks.",
+    "ref": "st-2878-c2vii"
+   }
+  ]
+ },
+ {
+  "id": "fp-interview",
+  "title": "The Interview",
+  "situation": "A smuggling suspect is in custody at the station. You've read him his Miranda rights in Spanish and sit down to interview him.",
+  "steps": [
+   {
+    "narrative": "He nods and starts talking, but never says he waives anything.",
+    "ref": "cl-berghuis"
+   },
+   {
+    "narrative": "Forty minutes in, he says 'Maybe I should get a lawyer or something.'",
+    "ref": "cl-sc-lawyer-maybe"
+   },
+   {
+    "narrative": "An hour later he says plainly, 'I want a lawyer.'",
+    "ref": "cl-edwards"
+   },
+   {
+    "narrative": "The next morning a colleague wants to re-warn him and try again.",
+    "ref": "cl-sc-reapproach"
+   },
+   {
+    "narrative": "The colleague says another office questions first and warns afterward.",
+    "ref": "cl-seibert"
+   },
+   {
+    "narrative": "Defense later claims he was threatened into talking.",
+    "ref": "st-2878-c2vii"
+   }
+  ]
+ },
+ {
+  "id": "fp-abandoned-car",
+  "title": "Abandoned Car",
+  "situation": "A car is nose-down in a ditch on a dirt road near the line, doors open, engine still warm. A K-9 team and a tracker are on the way.",
+  "steps": [
+   {
+    "narrative": "You're first on scene.",
+    "ref": "trk-park"
+   },
+   {
+    "narrative": "Two agents start walking around the car looking for footprints.",
+    "ref": "trk-contam"
+   },
+   {
+    "narrative": "The K-9 handler arrives and wants to deploy right away.",
+    "ref": "trk-start"
+   },
+   {
+    "narrative": "The sign line reaches a muddy ditch.",
+    "ref": "trk-tt-primary"
+   },
+   {
+    "narrative": "In the mud there's one clear print.",
+    "ref": "trk-draw"
+   },
+   {
+    "narrative": "The sign leads to a farmhouse. The owner has the group hidden in his garage.",
+    "ref": "st-1324-iii"
+   }
+  ]
+ },
+ {
+  "id": "fp-camp-scene",
+  "title": "Protect the Scene",
+  "situation": "A hunter was assaulted at a remote camp. Another unit arrested a suspect a mile away. You're first at the camp, and investigators are hours out.",
+  "steps": [
+   {
+    "narrative": "Before anyone else shows up, think about what will ruin the sign.",
+    "ref": "trk-contam-who"
+   },
+   {
+    "narrative": "You need one way in and out. An obvious trail runs straight to the camp.",
+    "ref": "trk-entry-sc"
+   },
+   {
+    "narrative": "The camp itself is taped off.",
+    "ref": "trk-outside"
+   },
+   {
+    "narrative": "The suspect had a phone on him when he was arrested. Someone wants to scroll through it for photos of the camp.",
+    "ref": "cl-riley"
+   }
+  ]
+ },
+ {
+  "id": "fp-emergency-traffic",
+  "title": "The Other Agent",
+  "situation": "Midshift. An agent a few miles away calls for help with a fighting subject, and you respond.",
+  "steps": [
+   {
+    "narrative": "You arrive. The other agent is still striking the subject, who is cuffed and face-down.",
+    "ref": "uf-sc-intervene"
+   },
+   {
+    "narrative": "Once it stops, the subject says his wrist hurts. You see no swelling or blood.",
+    "ref": "uf-sc-aid"
+   },
+   {
+    "narrative": "After the incident, you know what you saw.",
+    "ref": "uf-cbp-report-improper"
+   },
+   {
+    "narrative": "Months later, the subject's lawyer has you served with a subpoena.",
+    "ref": "cc-touhy"
+   }
+  ]
+ },
+ {
+  "id": "fp-french-family",
+  "title": "Family at Dawn",
+  "situation": "Before dawn in deep cold, you find a family at the edge of a field near the line: a mother and father, a young child, and the mother's sister, who looks pregnant.",
+  "steps": [
+   {
+    "narrative": "First, the father says their 8-year-old wandered off an hour ago. You find small prints, then lose them on hard ground.",
+    "ref": "trk-lost-stop"
+   },
+   {
+    "narrative": "The boy is found safe. None of them have documents. The father says they're afraid to go back.",
+    "ref": "st-sc-fear"
+   },
+   {
+    "narrative": "The pregnant woman will be transported. Another agent reaches for restraints.",
+    "ref": "cc-pregnant"
+   },
+   {
+    "narrative": "At the station, you're getting the children settled.",
+    "ref": "cc-minor-food"
+   }
+  ]
+ },
+ {
+  "id": "fp-customs-goods",
+  "title": "Goods in the Van",
+  "situation": "On roving patrol near the line, you stop a minivan riding low on reasonable suspicion.",
+  "steps": [
+   {
+    "narrative": "You suspect the van carries merchandise brought in contrary to law.",
+    "ref": "st-482"
+   },
+   {
+    "narrative": "Under a false floor are cartons of undeclared goods. The driver admits bringing them across between ports.",
+    "ref": "st-sc-goods-vehicle"
+   },
+   {
+    "narrative": "And the cartons themselves?",
+    "ref": "st-1595a"
+   },
+   {
+    "narrative": "The criminal charge for bringing them in.",
+    "ref": "st-18-545"
+   }
+  ]
+ },
+ {
+  "id": "fp-consent-search",
+  "title": "Asking to Search",
+  "situation": "Daytime on a two-lane highway near the line. You're riding with a state trooper, who stops a car for a burned-out headlight. You both suspect more but can't articulate it yet.",
+  "steps": [
+   {
+    "narrative": "Is the headlight a valid reason for the trooper to stop the car, given what you both really suspect?",
+    "ref": "cl-sc-pretext"
+   },
+   {
+    "narrative": "You ask to search and he agrees. You never told him he could refuse.",
+    "ref": "cl-schneckloth"
+   },
+   {
+    "narrative": "You'd asked to search for drugs. A closed paper bag sits on the floor.",
+    "ref": "cl-jimeno"
+   },
+   {
+    "narrative": "Suppose he'd refused instead, and the trooper had finished the warning. You want to hold him for a dog.",
+    "ref": "cl-rodriguez"
+   }
+  ]
+ },
+ {
+  "id": "fp-pursuit-end",
+  "title": "Calling It Off",
+  "situation": "Late evening. A pickup you believe is carrying people who just crossed fails to yield and heads toward a small town.",
+  "steps": [
+   {
+    "narrative": "It speeds into the town center, running lights, with pedestrians around.",
+    "ref": "uf-sc-pursuit"
+   },
+   {
+    "narrative": "Your partner wants to ram it. With people on the sidewalks, you say no. He brings up the Supreme Court's ramming case. What did it actually decide, and on what facts?",
+    "ref": "cl-scott"
+   },
+   {
+    "narrative": "You terminate. Later a deputy's roadblock stops it: the driver crashes into it.",
+    "ref": "uf-veh-brower"
+   },
+   {
+    "narrative": "Earlier in the chase, another officer shot the driver. He was hit but kept going.",
+    "ref": "uf-torres"
+   },
+   {
+    "narrative": "That officer is sued and claims qualified immunity.",
+    "ref": "cl-mullenix"
+   }
+  ]
+ },
+ {
+  "id": "fp-passenger-bolts",
+  "title": "Passenger Bolts",
+  "situation": "A lawful stop on a rural road at night. As you walk up, the rear passenger door flies open.",
+  "steps": [
+   {
+    "narrative": "The passenger starts to run. Defense will later ask whether he was even seized by your stop.",
+    "ref": "cl-brendlin"
+   },
+   {
+    "narrative": "He keeps running toward the woods. You see no weapon.",
+    "ref": "uf-cbp-escape"
+   },
+   {
+    "narrative": "You grab his arm, he twists free and gets away.",
+    "ref": "uf-sc-seizure"
+   },
+   {
+    "narrative": "The front passenger starts to get out too.",
+    "ref": "cl-wilson"
+   },
+   {
+    "narrative": "A tracker arrives to find where the runner left the road.",
+    "ref": "trk-perimeter"
+   }
+  ]
+ },
+ {
+  "id": "fp-stream-track",
+  "title": "Lost at the Stream",
+  "situation": "Midmorning, a light dusting of snow. You've followed one subject's sign for two kilometers through hardwoods. It runs straight into a shallow stream.",
+  "steps": [
+   {
+    "narrative": "At the water's edge the prints stop.",
+    "ref": "trk-water"
+   },
+   {
+    "narrative": "Nothing on the far bank where you expected it.",
+    "ref": "trk-lost-stop"
+   },
+   {
+    "narrative": "Then you go back.",
+    "ref": "trk-lost-back-mc"
+   },
+   {
+    "narrative": "You start circling for the exit.",
+    "ref": "trk-perp"
+   },
+   {
+    "narrative": "A print turns up downstream on the far bank.",
+    "ref": "trk-lost-confirm"
+   }
+  ]
+ },
+ {
+  "id": "fp-lawsuit",
+  "title": "The Lawsuit",
+  "situation": "Months after a takedown on a landowner's property, you're served with papers. He's suing you personally for damages.",
+  "steps": [
+   {
+    "narrative": "His claim is excessive force under the Fourth Amendment.",
+    "ref": "cl-sc-bivens"
+   },
+   {
+    "narrative": "Your lawyer says immunity would be raised anyway.",
+    "ref": "uf-pearson"
+   },
+   {
+    "narrative": "What test decides whether you get immunity?",
+    "ref": "cl-harlow"
+   },
+   {
+    "narrative": "He argues your entry onto his land was unlawful, so any force afterward was excessive.",
+    "ref": "uf-mendez"
+   },
+   {
+    "narrative": "You'd entered his woods 10 miles from the line, nowhere near the house.",
+    "ref": "st-1357-a3"
+   },
+   {
+    "narrative": "He adds that you never read him Miranda warnings.",
+    "ref": "cl-vega"
+   },
+   {
+    "narrative": "Whose view will the court use to judge the force?",
+    "ref": "uf-graham-perspective"
+   }
+  ]
+ },
+ {
+  "id": "fp-bus-check",
+  "title": "Bus Check",
+  "situation": "You're doing a transportation check on an intercity bus stopped at a terminal near the line.",
+  "steps": [
+   {
+    "narrative": "You walk the aisle asking where people are headed. You don't block the aisle or hold anyone's papers.",
+    "ref": "cl-sc-bus"
+   },
+   {
+    "narrative": "A rider asks if your citizenship questions mean he's under arrest.",
+    "ref": "cl-delgado"
+   },
+   {
+    "narrative": "He hands over a resident card that he knows is counterfeit.",
+    "ref": "st-18-1546"
+   },
+   {
+    "narrative": "A lawful permanent resident a few rows back left his card at home.",
+    "ref": "st-1304e"
+   },
+   {
+    "narrative": "Another rider admits crossing illegally and holds a ticket out of state tonight.",
+    "ref": "st-1357-a2"
+   }
+  ]
+ },
+ {
+  "id": "fp-old-order",
+  "title": "The Old Order",
+  "situation": "An adult is apprehended shortly after crossing between ports. Nothing about him stands out until the prints come back.",
+  "steps": [
+   {
+    "narrative": "Prints match a man removed under a final order three years ago. He admits crossing last week and says nothing about fear.",
+    "ref": "pr-sc-reinstate"
+   },
+   {
+    "narrative": "He insists the old record is someone else's.",
+    "ref": "pr-ri-identity"
+   },
+   {
+    "narrative": "The case may also go for prosecution. What crime fits a removed alien found here again?",
+    "ref": "st-1326a"
+   },
+   {
+    "narrative": "Put the reinstatement steps in order before you start the paperwork.",
+    "ref": "pr-ri-sequence"
+   },
+   {
+    "narrative": "After the I-871 is served, he says he's afraid to go back.",
+    "ref": "pr-sc-reinstate-fear"
+   },
+   {
+    "narrative": "Your trainee asks if that means a credible fear referral.",
+    "ref": "pr-ri-cf-vs-rf"
+   }
+  ]
+ },
+ {
+  "id": "fp-no-papers",
+  "title": "No Papers",
+  "situation": "An adult with no documents is encountered and is amenable to expedited removal. No prior orders come back.",
+  "steps": [
+   {
+    "narrative": "Which statute authorizes removal without a hearing here?",
+    "ref": "st-1225-b1"
+   },
+   {
+    "narrative": "Your trainee wants to add a criminal-grounds charge to the I-860.",
+    "ref": "pr-er-charges"
+   },
+   {
+    "narrative": "Lay out the record in order.",
+    "ref": "pr-er-sequence"
+   },
+   {
+    "narrative": "Halfway through the I-867B she says she's afraid of being harmed if sent back.",
+    "ref": "pr-sc-er-fear"
+   },
+   {
+    "narrative": "She's referred. What written disclosure goes with the referral?",
+    "ref": "pr-er-m444"
+   },
+   {
+    "narrative": "Weeks later the asylum officer finds no credible fear, and she won't mark a box on the I-869.",
+    "ref": "pr-er-i869-i863"
+   }
+  ]
+ },
+ {
+  "id": "fp-claims",
+  "title": "Claims of Status",
+  "situation": "Two adults in the same group are being processed for expedited removal. Each makes a claim that could change the paperwork.",
+  "steps": [
+   {
+    "narrative": "He says he's a lawful permanent resident. You verify it, and DHS will pursue removal.",
+    "ref": "pr-sc-status-verified"
+   },
+   {
+    "narrative": "The woman swears she's a U.S. citizen. You can't verify it, and an ER order is entered.",
+    "ref": "pr-sc-claimed-unverified"
+   },
+   {
+    "narrative": "Records later show she was born abroad, has no citizenship through a parent and never naturalized.",
+    "ref": "st-sc-citizen-claim"
+   },
+   {
+    "narrative": "Your narrative of both encounters goes on one form that will follow each case.",
+    "ref": "pr-cf-i213"
+   }
+  ]
+ },
+ {
+  "id": "fp-two-kids",
+  "title": "Two Kids, One Adult",
+  "situation": "You apprehend a man with two children, 7 and 15, shortly after they cross between ports. None of them have documents.",
+  "steps": [
+   {
+    "narrative": "He says he's their father. Nothing he has backs that up.",
+    "ref": "cc-parent-doubt"
+   },
+   {
+    "narrative": "You work out whether the children count as unaccompanied.",
+    "ref": "cc-uac-def"
+   },
+   {
+    "narrative": "Every minor entering custody gets their own rights form.",
+    "ref": "pr-sc-minor"
+   },
+   {
+    "narrative": "The notification clock is running.",
+    "ref": "cc-uac-48"
+   },
+   {
+    "narrative": "So is the transfer clock.",
+    "ref": "cc-uac-72"
+   },
+   {
+    "narrative": "The man turns out to have paid work moving people. He's facing a transporting charge.",
+    "ref": "st-1324-ii"
+   }
+  ]
+ },
+ {
+  "id": "fp-clocks",
+  "title": "Four Clocks",
+  "situation": "You arrest a man for a federal crime on a Friday night. He's also in the country illegally. The nearest judge is two hours away.",
+  "steps": [
+   {
+    "narrative": "He's willing to talk, and it's been three hours.",
+    "ref": "cc-corley"
+   },
+   {
+    "narrative": "He was arrested without a warrant on the criminal charge.",
+    "ref": "cl-riverside"
+   },
+   {
+    "narrative": "The immigration side needs a custody decision too.",
+    "ref": "st-2873-d"
+   },
+   {
+    "narrative": "You also look at how long he can sit in a hold room.",
+    "ref": "cc-72-hold"
+   },
+   {
+    "narrative": "Four clocks are running. One duty is easy to forget: nobody has talked to him about his consulate yet.",
+    "ref": "cc-consular-all"
+   }
+  ]
+ },
+ {
+  "id": "fp-witness-stand",
+  "title": "On the Stand",
+  "situation": "Eight months after a smuggling arrest where you used force, the case goes to trial. You're the first witness.",
+  "steps": [
+   {
+    "narrative": "The week before, you remember a passenger said something that helps the driver. It isn't in your report.",
+    "ref": "cc-kyles"
+   },
+   {
+    "narrative": "The prosecutor asks whether anything in your past affects your credibility.",
+    "ref": "cc-giglio"
+   },
+   {
+    "narrative": "On direct, you blank on what time the stop happened.",
+    "ref": "cc-refresh"
+   },
+   {
+    "narrative": "On cross, the defense asks for everything you wrote about it.",
+    "ref": "cc-jencks"
+   },
+   {
+    "narrative": "They go through your use-of-force narrative line by line.",
+    "ref": "uf-sc-report"
+   },
+   {
+    "narrative": "They ask why you stopped the car, taking your reasons one at a time.",
+    "ref": "cl-sc-factors"
+   }
+  ]
+ }
 ];

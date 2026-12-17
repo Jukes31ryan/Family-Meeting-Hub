@@ -1,8 +1,7 @@
 /* ============================================================
    KEEPERS — unified study-card engine (formerly Patrol Kit)
-   Built on Patrol Español v1 (same Leitner boxes and intervals).
    Data is injected above by tools/build.mjs as:
-     DECKS  [{meta, categories, cards}]   GRAMMAR  VERBS  PERSONS  FIELD
+     DECKS  [{meta, categories, cards}]   FIELD
    ============================================================ */
 
 /* ---------------- STATE & STORAGE ---------------- */
@@ -30,22 +29,6 @@ function todayStr(){return dstr(new Date())}
 function dstr(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
 function dayDiff(a,b){return Math.round((new Date(b)-new Date(a))/86400000)}
 
-/* ---------------- v1 MIGRATION ---------------- */
-/* Copies Patrol Español (pe_*) progress into pk_* once. pe_* keys are left untouched. */
-function readPe(k){try{const v=localStorage.getItem("pe_"+k);return v?JSON.parse(v):null}catch(e){return null}}
-function migrateV1(force){
-  if(!force&&localStorage.getItem("pk_migrated"))return 0;
-  let n=0;
-  const old=readPe("srs");
-  if(old){const cur=LS.get("srs",{});
-    for(const[k,r]of Object.entries(old)){const id="es-"+k;if(BYID[id]&&!cur[id]){cur[id]=r;n++}}
-    LS.set("srs",cur)}
-  const les=readPe("lessons");if(les)LS.set("lessons",{...les,...LS.get("lessons",{})});
-  const vo=readPe("vopt");if(vo&&!LS.get("vopt",null))LS.set("vopt",vo);
-  try{localStorage.setItem("pk_migrated",JSON.stringify({on:todayStr(),cards:n}))}catch(e){}
-  return n;
-}
-
 /* ---------------- SRS ---------------- */
 function srs(){return LS.get("srs",{})}
 function gradeItem(id,ok){
@@ -70,21 +53,6 @@ function missedCards(deckId){const s=srs();return (deckId?deckCards(deckId):acti
 
 function shuffle(a){const b=[...a];for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b}
 
-/* ---------------- SPEECH (es-MX, fr-CA) ---------------- */
-const VOICE_PREFS={"es-MX":[/es[-_]MX/i,/es[-_]US/i,/^es/i],"fr-CA":[/fr[-_]CA/i,/^fr/i]};
-let VOICES=[];
-function loadVoices(){VOICES=speechSynthesis.getVoices()}
-if("speechSynthesis" in window){loadVoices();speechSynthesis.onvoiceschanged=loadVoices}
-function voiceFor(lang){for(const re of VOICE_PREFS[lang]||[]){const v=VOICES.find(v=>re.test(v.lang));if(v)return v}return null}
-function speak(text,lang){
-  lang=lang||"es-MX";
-  if(!("speechSynthesis" in window))return toast("Audio not supported on this device");
-  speechSynthesis.cancel();
-  const u=new SpeechSynthesisUtterance(text.replace(/\s*\/\s*/g,". ").replace(/\(.*?\)/g,""));
-  const v=voiceFor(lang);u.lang=v?v.lang:lang;if(v)u.voice=v;u.rate=0.88;
-  speechSynthesis.speak(u);
-}
-
 function toast(msg){const t=document.getElementById("toast");t.textContent=msg;t.classList.add("show");clearTimeout(t._tm);t._tm=setTimeout(()=>t.classList.remove("show"),1800)}
 function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}
 const A=v=>esc(JSON.stringify(v)); // safe inline-handler argument
@@ -94,8 +62,7 @@ const app=document.getElementById("app");
 let view={name:"home"};
 function go(v){view=v;render();window.scrollTo(0,0)}
 function render(){
-  const r={home:renderHome,deck:renderDeck,drill:renderDrill,browse:renderBrowseCats,browselist:renderBrowseList,
-    grammar:renderGrammarList,lesson:renderLesson,verbs:renderVerbSetup,verbdrill:renderVerbDrill,settings:renderSettings,field:renderFieldList,spin:renderSpin}[view.name]||renderHome;
+  const r={home:renderHome,deck:renderDeck,drill:renderDrill,browse:renderBrowseCats,browselist:renderBrowseList,settings:renderSettings,field:renderFieldList,spin:renderSpin}[view.name]||renderHome;
   r();
 }
 function topbar(title,backTo){
@@ -122,15 +89,13 @@ function renderHome(){
         <button class="toggle" role="switch" aria-checked="${on}" aria-label="Include ${esc(d.meta.name)} in Shuffle All" onclick="toggleDeck(${A(id)})"><span class="sw"></span></button>
       </div>`}).join("")}
   </div>
-  ${FIELD.length?`<div class="sectionlabel">Test yourself</div><div class="shuffle"><button class="btn ghost" onclick="go({name:'field'})">Field Scenarios<span class="sub">${Object.keys(LS.get("field",{})).length} / ${FIELD.length} run · one situation, questions from every deck</span></button></div>`:""}
+  ${FIELD.length?`<div class="sectionlabel">Test yourself</div><div class="shuffle"><button class="btn ghost" onclick="go({name:'field'})">Field Scenarios<span class="sub">${FIELD.filter(f=>LS.get("field",{})[f.id]).length} / ${FIELD.length} run · one situation, step by step</span></button></div>`:""}
   <div class="stats">
     <div class="stat"><div class="n">${seen}</div><div class="l">cards seen</div></div>
     <div class="stat"><div class="n">${mastered}</div><div class="l">mastered</div></div>
     <div class="stat"><div class="n">${CARDS.length}</div><div class="l">total cards</div></div>
   </div>
   <div class="footer">
-    ${DECKS.some(d=>d.meta.lang==="es-MX")?`<button onclick="speak('Bienvenido, agente. Listo para practicar.','es-MX')">🔊 Test Spanish audio</button>`:""}
-    ${DECKS.some(d=>d.meta.lang==="fr-CA")?`<button onclick="speak('Bonjour, agent. Prêt à pratiquer.','fr-CA')">🔊 Test French audio</button>`:""}
     <button onclick="go({name:'settings'})">Backup &amp; reset</button>
     <div class="src">Public-source study aid. Not official CBP training material. Every card lists its source — verify against it.</div>
   </div>`;
@@ -146,11 +111,8 @@ function toggleDeck(id){
 function renderDeck(){
   const d=DECK[view.id];if(!d)return go({name:"home"});
   const id=d.meta.id;const all=deckCards(id);const sub=d.meta.subModes||["browse"];
-  const lp=LS.get("lessons",{});
   const tiles={
-    browse:`<button class="mode" onclick="go(${A({name:"browse",deck:id})})"><span class="t">${id==="spanish"?"Field Phrases":"Browse"}</span><span class="d">${id==="spanish"?"Commands, questioning, medical, processing — by situation.":"Every card by category, with sources."}</span><span class="tag">${[...new Set(all.map(c=>c.cat))].length} CATEGORIES</span></button>`,
-    grammar:`<button class="mode" onclick="go({name:'grammar'})"><span class="t">Grammar Bites</span><span class="d">The 1943 manual's 28 lessons, condensed to 15 + quizzes.</span><span class="tag">${GRAMMAR.filter(g=>lp[g.id]).length}/${GRAMMAR.length} DONE</span></button>`,
-    verbs:`<button class="mode" onclick="go({name:'verbs'})"><span class="t">Verb Trainer</span><span class="d">Present, preterite & command drills on the ${VERBS.length} verbs that matter.</span><span class="tag">${VERBS.length} VERBS</span></button>`
+    browse:`<button class="mode" onclick="go(${A({name:"browse",deck:id})})"><span class="t">Browse</span><span class="d">Every card by category, with sources.</span><span class="tag">${[...new Set(all.map(c=>c.cat))].length} CATEGORIES</span></button>`,
   };
   app.innerHTML=topbar(d.meta.name.toUpperCase(),{name:"home"})+`
   <div style="${deckVar(id)}">
@@ -221,11 +183,6 @@ function freshCardState(c){
 }
 
 function kindLabel(c){const d=DECK[c.deck].meta;return [d.short||d.name,c.group,c.cat].filter(Boolean).join(" · ")}
-function speakBtn(c){
-  const lang=c.lang||DECK[c.deck].meta.lang;if(!lang)return"";
-  const text=c.speak||c.front;if(!text)return"";
-  return `<div style="text-align:center;margin-bottom:14px"><button class="speak" onclick="event.stopPropagation();speak(${A(text)},${A(lang)})">🔊 Listen</button></div>`;
-}
 function metaBack(c){
   return `<span class="meta-back">
     ${c.flag?`<span class="flagchip"><b>⚠ NOTE</b>${esc(c.flag)}</span>`:""}
@@ -254,11 +211,10 @@ function flipHTML(c,st){
   return `<div class="cardwrap">
     <button class="fcard" onclick="flipCard()" aria-label="Tap to reveal answer">
       <span class="kind">${esc(kindLabel(c))}</span>
-      ${c.ask?`<span class="ask">${esc(c.ask)}</span>`:""}<span class="big ${c.deck==="spanish"?"es":""} ${String(c.front).length>70?"long":""}">${esc(c.front)}</span>
+      ${c.ask?`<span class="ask">${esc(c.ask)}</span>`:""}<span class="big ${String(c.front).length>70?"long":""}">${esc(c.front)}</span>
       ${st.flipped?`<span class="trans ${c.rev?"cite":""}">${esc(c.back)}</span>${c.rule?`<span class="rule"><b>Rule</b>${esc(c.rule)}</span>`:""}${c.field?`<span class="rule"><b>Field</b>${esc(c.field)}</span>`:""}${c.note?`<span class="note">${esc(c.note)}</span>`:""}${metaBack(c)}`:`<span class="hint">Tap to reveal</span>`}
     </button>
   </div>
-  ${speakBtn(c)}
   ${st.flipped
     ?`<div class="gradebtns"><button class="btn missed" onclick="gradeCard(false)">Missed it</button><button class="btn got" onclick="gradeCard(true)">Got it</button></div>`
     :`<button class="btn ghost" onclick="flipCard()">Show answer</button>`}`;
@@ -276,7 +232,6 @@ function choiceHTML(c,st){
       return `<button class="${cls}" ${done?"disabled":""} onclick="answerChoice(${i})">${esc(c.choices[i])}</button>`}).join("")}
     ${done?`<div class="why"><b>${st.answered===c.answer?"Correct.":"Not quite."}</b> ${esc(c.explain||"")}</div>${metaBack(c)}`:""}
   </div>
-  ${speakBtn(c)}
   ${done?`<button class="btn" onclick="gradeCard(${st.answered===c.answer})">Next</button>`:""}`;
 }
 function answerChoice(i){SESSION.st.answered=i;render();
@@ -348,7 +303,7 @@ function renderDrillDone(){
 function renderFieldList(){
   const rec=LS.get("field",{});
   const fresh=FIELD.filter(f=>!rec[f.id]).length;
-  app.innerHTML=topbar("FIELD SCENARIOS",{name:"home"})+`<p class="smallprint">Real situations, step by step. Each step pulls from a different deck, and a miss sends those cards back into review.</p>
+  app.innerHTML=topbar("FIELD SCENARIOS",{name:"home"})+`<p class="smallprint">Real situations, step by step. A miss sends those cards back into review.</p>
   <div class="shuffle"><button class="btn" onclick="startField(randomField())">▶ Random scenario<span class="sub">${fresh?`${fresh} you haven't run yet`:`All ${FIELD.length} run · picks your weakest`}</span></button></div>`+
     FIELD.map(f=>{const r=rec[f.id];const decks=[...new Set(f.steps.map(st=>(st.ref?BYID[st.ref].deck:st.deck)))];
       return `<button class="lesson-item" onclick="startField(${A(f.id)})">
@@ -389,10 +344,9 @@ function renderFieldDone(){
 /* ---------------- BROWSE (any deck, by category) ---------------- */
 function renderBrowseCats(){
   const d=DECK[view.deck];const all=deckCards(view.deck);
-  // Spanish keeps v1's "Field Phrases" view: phrase categories only
-  const list=view.deck==="spanish"?all.filter(c=>c.group==="Phrases"):all;
+  const list=all;
   const cats=[...new Set(list.map(c=>c.cat))];
-  app.innerHTML=topbar(view.deck==="spanish"?"FIELD PHRASES":d.meta.name.toUpperCase(),{name:"deck",id:view.deck})+`<div class="catlist">`+
+  app.innerHTML=topbar(d.meta.name.toUpperCase(),{name:"deck",id:view.deck})+`<div class="catlist">`+
     cats.map(cat=>{const n=list.filter(c=>c.cat===cat).length;
       return `<button class="cat" onclick="go(${A({name:"browselist",deck:view.deck,cat})})"><span><span class="t">${esc(cat)}</span><br><span class="c">${n} card${n===1?"":"s"}</span></span><span class="arrow">›</span></button>`}).join("")+`</div>`;
 }
@@ -403,121 +357,11 @@ function cardSummary(c){
 }
 function renderBrowseList(){
   const list=deckCards(view.deck).filter(c=>c.cat===view.cat);
-  const lang=DECK[view.deck].meta.lang;
   app.innerHTML=topbar(view.cat.toUpperCase(),{name:"browse",deck:view.deck})+`<div class="card-list" style="${deckVar(view.deck)}">`+
     list.map(c=>{const s=cardSummary(c);return `<div class="phrase"><div class="row"><div style="flex:1">
       <div class="es">${esc(s.a)}</div><div class="en">${esc(s.b)}</div>${c.rule?`<div class="en"><b>Rule:</b> ${esc(c.rule)}</div>`:""}${c.field?`<div class="en"><b>Field:</b> ${esc(c.field)}</div>`:""}${c.note?`<div class="note">${esc(c.note)}</div>`:""}
-      ${view.deck==="spanish"?"":metaBack(c)}</div>
-      ${lang&&c.type==="flip"?`<button class="sp" onclick="speak(${A(c.speak||c.front)},${A(lang)})" aria-label="Listen">🔊</button>`:""}</div></div>`}).join("")+`</div>`;
+      ${metaBack(c)}</div></div></div>`}).join("")+`</div>`;
 }
-
-/* ---------------- GRAMMAR (Spanish sub-mode, from v1) ---------------- */
-function renderGrammarList(){
-  const lp=LS.get("lessons",{});
-  app.innerHTML=topbar("GRAMMAR BITES",{name:"deck",id:"spanish"})+
-    GRAMMAR.map((g,i)=>`<button class="lesson-item" onclick="go({name:'lesson',i:${i}})">
-      <span class="num">${String(i+1).padStart(2,"0")}</span>
-      <span class="t"><span class="name">${esc(g.title)}</span><br><span class="tag">${esc(g.tag)}</span></span>
-      ${lp[g.id]?`<span class="check">✓</span>`:""}
-    </button>`).join("");
-}
-let QUIZ=null;
-function renderLesson(){
-  const g=GRAMMAR[view.i];
-  if(!QUIZ||QUIZ.gid!==g.id)QUIZ=null;
-  app.innerHTML=topbar("LESSON "+String(view.i+1).padStart(2,"0"),{name:"grammar"})+
-    `<div class="lessonbody"><h4 style="font-size:1.25rem">${esc(g.title)}</h4>${g.body}</div>`+
-    (QUIZ?quizHTML(g):`<button class="btn" onclick="startQuiz(${view.i})">Take the ${g.quiz.length}-question quiz</button>`);
-}
-function startQuiz(i){const g=GRAMMAR[i];QUIZ={gid:g.id,idx:0,answered:null,score:0,order:shuffle(g.quiz.map((_,k)=>k))};render();
-  setTimeout(()=>{const q=document.querySelector(".quiz");if(q)q.scrollIntoView({behavior:"smooth"})},50)}
-function quizHTML(g){
-  const Q=QUIZ;
-  if(Q.idx>=g.quiz.length){
-    const pass=Q.score>=Math.ceil(g.quiz.length*0.8);
-    if(pass){const lp=LS.get("lessons",{});lp[g.id]=true;LS.set("lessons",lp)}
-    return `<div class="quiz" style="text-align:center"><div class="scoreline">${Q.score} / ${g.quiz.length}</div>
-      <p style="margin-bottom:12px">${pass?"✓ Lesson marked complete.":"80% marks it complete — run it back."}</p>
-      <div class="btnrow"><button class="btn ghost" onclick="QUIZ=null;go({name:'grammar'})">Lessons</button><button class="btn" onclick="startQuiz(${view.i})">Retry quiz</button></div></div>`;
-  }
-  const q=g.quiz[Q.order[Q.idx]];
-  return `<div class="quiz">
-    <div class="q">${Q.idx+1}/${g.quiz.length} — ${esc(q.q)}</div>
-    ${q.opts.map((o,i)=>{
-      let cls="opt";
-      if(Q.answered!==null){if(i===q.a)cls+=" correct";else if(i===Q.answered)cls+=" wrong"}
-      return `<button class="${cls}" ${Q.answered!==null?"disabled":""} onclick="answerQuiz(${i})">${esc(o)}</button>`}).join("")}
-    ${Q.answered!==null?`<div class="why"><b>${Q.answered===q.a?"Correct.":"Not quite."}</b> ${esc(q.why)}</div><button class="btn small" style="margin-top:12px" onclick="nextQuiz()">${Q.idx+1<g.quiz.length?"Next question":"See score"}</button>`:""}
-  </div>`;
-}
-function answerQuiz(i){const g=GRAMMAR[view.i];const q=g.quiz[QUIZ.order[QUIZ.idx]];QUIZ.answered=i;if(i===q.a)QUIZ.score++;render();
-  setTimeout(()=>{const w=document.querySelector(".why");if(w)w.scrollIntoView({behavior:"smooth",block:"center"})},50)}
-function nextQuiz(){QUIZ.idx++;QUIZ.answered=null;render();
-  setTimeout(()=>{const q=document.querySelector(".quiz");if(q)q.scrollIntoView({behavior:"smooth"})},50)}
-
-/* ---------------- VERB TRAINER (Spanish sub-mode, from v1) ---------------- */
-let VOPT=null;
-let VDRILL=null;
-const TENSE_LABEL={pres:"Present",pret:"Preterite (past)",cmd:"Usted command"};
-function renderVerbSetup(){
-  app.innerHTML=topbar("VERB TRAINER",{name:"deck",id:"spanish"})+`
-  <div class="sectionlabel">Tenses to drill</div>
-  <div class="chiprow">
-    ${["pres","pret","cmd"].map(t=>`<button class="chip ${VOPT.tenses.includes(t)?"on":""}" onclick="toggleTense('${t}')">${TENSE_LABEL[t]}</button>`).join("")}
-  </div>
-  <div class="panel"><p>10 rounds. You'll see a verb, a person, and a tense — pick the right form. Distractors are real forms of the same verb, so it trains the endings, not luck.</p>
-  <button class="btn" onclick="startVerbDrill()">Start 10-round drill</button></div>
-  <div class="sectionlabel">The deck — ${VERBS.length} verbs</div>
-  <div class="chiprow">${VERBS.map(v=>`<span class="chip">${esc(v.inf)}</span>`).join("")}</div>`;
-}
-function toggleTense(t){
-  const i=VOPT.tenses.indexOf(t);
-  if(i>=0){if(VOPT.tenses.length>1)VOPT.tenses.splice(i,1)}else VOPT.tenses.push(t);
-  LS.set("vopt",VOPT);render();
-}
-function makeVerbQ(){
-  const v=VERBS[Math.floor(Math.random()*VERBS.length)];
-  const tense=VOPT.tenses[Math.floor(Math.random()*VOPT.tenses.length)];
-  let correct,personLabel;
-  if(tense==="cmd"){correct=v.cmd;personLabel="usted →"}
-  else{const pi=Math.floor(Math.random()*5);correct=v[tense][pi];personLabel=PERSONS[pi]}
-  const pool=new Set();
-  ["pres","pret"].forEach(t=>v[t].forEach(f=>{if(f!==correct)pool.add(f)}));
-  if(v.cmd!==correct)pool.add(v.cmd);
-  const distract=shuffle([...pool]).slice(0,3);
-  const opts=shuffle([correct,...distract]);
-  return {v,tense,personLabel,correct,opts};
-}
-function startVerbDrill(){VDRILL={round:0,score:0,q:makeVerbQ(),answered:null};go({name:"verbdrill"})}
-function renderVerbDrill(){
-  const D=VDRILL;
-  if(!D){go({name:"verbs"});return}
-  if(D.round>=10){
-    app.innerHTML=topbar("COMPLETE",{name:"verbs"})+
-    `<div class="panel" style="text-align:center"><div class="scoreline">${D.score} / 10</div>
-    <p>${D.score>=8?"Sharp. Add another tense to raise the difficulty.":"The endings come with reps. Run it again."}</p></div>
-    <div class="btnrow"><button class="btn ghost" onclick="go({name:'verbs'})">Setup</button><button class="btn" onclick="startVerbDrill()">Again</button></div>`;
-    return;
-  }
-  const q=D.q;
-  app.innerHTML=topbar("VERB DRILL "+(D.round+1)+"/10",{name:"verbs"})+`
-  <div class="panel">
-    <div class="vprompt">
-      <div class="inf">${esc(q.v.inf)}</div>
-      <div class="en">${esc(q.v.en)}</div>
-      <div class="meta">${TENSE_LABEL[q.tense]} · ${esc(q.personLabel)}</div>
-    </div>
-  </div>
-  <div class="quiz">
-    ${q.opts.map((o,i)=>{
-      let cls="opt";
-      if(D.answered!==null){if(o===q.correct)cls+=" correct";else if(i===D.answered)cls+=" wrong"}
-      return `<button class="${cls}" ${D.answered!==null?"disabled":""} onclick="answerVerb(${i})">${esc(o)}</button>`}).join("")}
-    ${D.answered!==null?`<div class="why"><b>${q.opts[D.answered]===q.correct?"Correct.":"It's "+esc(q.correct)+"."}</b> <button class="speak" style="margin-top:8px" onclick="speak(${A(q.correct)},'es-MX')">🔊 Hear it</button></div><button class="btn small" style="margin-top:12px" onclick="nextVerb()">Next</button>`:""}
-  </div>`;
-}
-function answerVerb(i){const D=VDRILL;D.answered=i;if(D.q.opts[i]===D.q.correct)D.score++;render()}
-function nextVerb(){const D=VDRILL;D.round++;D.answered=null;D.q=makeVerbQ();render()}
 
 /* ---------------- SPIN ----------------
    Fidget-spinner card picker, after the "Didja Spin" concept: flick the spinner, it lands on a
@@ -672,8 +516,8 @@ function spinInit(decks){
     $("spinSound").onclick=()=>{S.sound=!S.sound;LS.set("spinsound",S.sound);trayRest()};
   }
   function trayCard(){
-    const c=S.card,st=S.st,d=DECK[c.deck].meta,lang=c.lang||d.lang;
-    const chip=`<div class="nugget-top"><span class="chip" style="--chip:${d.color}">${esc(spinLabel(DECK[c.deck]))}${c.cat?" · "+esc(c.cat):""}</span>${lang&&(c.speak||c.front)?`<button class="speak" id="spinSpeak" type="button">🔊</button>`:""}</div>`;
+    const c=S.card,st=S.st,d=DECK[c.deck].meta;
+    const chip=`<div class="nugget-top"><span class="chip" style="--chip:${d.color}">${esc(spinLabel(DECK[c.deck]))}${c.cat?" · "+esc(c.cat):""}</span></div>`;
     let inner="";
     if(c.type==="flip"){
       inner=`${c.ask?`<p class="rest-text">${esc(c.ask)}</p>`:""}<h2 class="nugget-title ${String(c.front).length>28?"long":""}">${esc(c.front)}</h2>`+
@@ -689,7 +533,6 @@ function spinInit(decks){
     }
     tray.innerHTML=`<div class="nugget">${chip}${inner}<p class="nugget-src">${esc(c.source||"")}</p></div>`;
     tray.scrollTop=0;
-    const sp=$("spinSpeak");if(sp)sp.onclick=()=>speak(c.speak||c.front,lang);
     const fl=$("spinFlip");if(fl)fl.onclick=()=>{st.flipped=true;trayCard()};
     const gm=(ok)=>{gradeItem(c.id,ok);S.card=null;clearLanding();trayRest()};
     const mi=$("spinMiss");if(mi)mi.onclick=()=>gm(false);
@@ -704,10 +547,9 @@ function spinInit(decks){
 
 /* ---------------- BACKUP, RESTORE, RESET ---------------- */
 /* iOS gives each home-screen app its own storage, so progress can't always be read across installs.
-   Export/import moves it by hand. Accepts pk_* (v2) or pe_* (v1) keys. */
-function progressKeys(){const out={};for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(/^(pk|pe)_/.test(k))out[k]=localStorage.getItem(k)}return out}
+   Export/import moves it by hand. Accepts pk_* keys. */
+function progressKeys(){const out={};for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(/^pk_/.test(k))out[k]=localStorage.getItem(k)}return out}
 function renderSettings(){
-  const m=LS.get("migrated",null);
   app.innerHTML=topbar("BACKUP & RESET",{name:"home"})+`
   <div class="panel">
     <div class="head"><h3>Export progress</h3></div>
@@ -717,13 +559,13 @@ function renderSettings(){
   </div>
   <div class="panel">
     <div class="head"><h3>Import progress</h3></div>
-    <p class="smallprint">Paste an export from Keepers (Patrol Kit) or Patrol Español v1. Card history and lesson progress are merged.</p>
+    <p class="smallprint">Paste an export from Keepers. Card history is merged.</p>
     <textarea class="io" id="imp" placeholder='{"pk_srs":"…"}'></textarea>
     <button class="btn small" onclick="importProgress()">Import</button>
   </div>
   <div class="panel">
     <div class="head"><h3>Reset</h3></div>
-    <p class="smallprint">${m?`v1 progress imported on ${esc(m.on)} (${m.cards} cards). `:""}Reset erases Keepers card history and lesson progress on this device. Old Patrol Español data is not touched and will not be re-imported.</p>
+    <p class="smallprint">Reset erases Keepers card history on this device.</p>
     <button class="btn ghost small" onclick="resetAll()">Reset all progress</button>
   </div>`;
 }
@@ -734,26 +576,22 @@ function importProgress(){
   if(!data||typeof data!=="object")return toast("Nothing to import");
   const get=k=>{try{return typeof data[k]==="string"?JSON.parse(data[k]):data[k]}catch(e){return null}};
   let n=0;
-  // v2 keys: merge SRS (keep the more-advanced record), union lessons
+  // v2 keys: merge SRS (keep the more-advanced record)
   const inSrs=get("pk_srs");
   if(inSrs){const cur=srs();for(const[id,r]of Object.entries(inSrs)){if(!BYID[id])continue;if(!cur[id]||(r.seen||0)>(cur[id].seen||0)){cur[id]=r;n++}}LS.set("srs",cur)}
-  const inL=get("pk_lessons");if(inL)LS.set("lessons",{...inL,...LS.get("lessons",{})});
-  // v1 keys: stage them as pe_* and run the migration again
-  if(["pe_srs","pe_lessons"].some(k=>data[k])){
-    ["pe_srs","pe_lessons","pe_vopt"].forEach(k=>{if(data[k])localStorage.setItem(k,typeof data[k]==="string"?data[k]:JSON.stringify(data[k]))});
-    n+=migrateV1(true);
-  }
   toast(`Imported — ${n} card record${n===1?"":"s"} updated`);go({name:"home"});
 }
 function resetAll(){
-  if(!confirm("Erase card history and lesson progress?"))return;
-  ["srs","lessons","vopt","active","field","lastFirst","session","spins","spinlock","spinsound"].forEach(k=>localStorage.removeItem("pk_"+k));
-  VOPT={tenses:["pres","pret","cmd"]};
+  if(!confirm("Erase your card history?"))return;
+  ["srs","active","field","lastFirst","session","spins","spinlock","spinsound"].forEach(k=>localStorage.removeItem("pk_"+k));
   go({name:"home"});toast("Progress reset");
 }
 
 /* ---------------- BOOT ---------------- */
-migrateV1(false);
-VOPT=LS.get("vopt",{tenses:["pres","pret","cmd"]});
+/* a saved on/off list predates new decks: switch each new deck on once, then respect the toggle */
+(()=>{const all=DECKS.map(d=>d.meta.id),known=LS.get("known",all.filter(x=>x!=="custody")),act=LS.get("active",null);
+  const fresh=all.filter(x=>!known.includes(x));if(act&&fresh.length)LS.set("active",act.concat(fresh));LS.set("known",all);
+  /* scenarios got shorter in Dec 2026: keep old best scores within the new length */
+  const rec=LS.get("field",{});FIELD.forEach(f=>{const x=rec[f.id];if(x&&x.best>f.steps.length)x.best=f.steps.length});LS.set("field",rec)})();
 render();
 if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").catch(()=>{});
